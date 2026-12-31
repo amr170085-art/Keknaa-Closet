@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hijab Style Studio</title>
+<meta name="claude:search" content="A hijab fashion dress-up and outfit matching game. The player reads what each client needs, picks a hijab, outfit, shoes, bag, colours and pattern, then a style advisor gives a score and tips. Illustrated pink boutique look, in English and Bahasa Melayu, with a free style mode.">
+<meta name="description" content="Match hijab outfits for five clients and get tips from the style advisor. Free, English and Bahasa Melayu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;600&display=swap">
+<style>
+:root{--wall:#f7bccb;--ink:#4d0f2b;--hot:#d81e5b;--gold:#ffc233;--paper:#fff7f8;--line:#e9a3b6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:12px;background:#fff;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main{background:var(--hot);color:#fff;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px}
+header h1{font-size:22px;flex:1}
+header button{background:#6e2444;color:#fff}
+#home{max-width:1000px;margin:auto;padding:20px 16px 32px;display:grid;gap:20px;align-items:center}
+#home h2{font-size:clamp(34px,8vw,52px)}
+#home p{margin:12px 0 18px;max-width:46ch;font-size:17px}
+#home .go{display:flex;flex-wrap:wrap;gap:10px}
+#trio{display:flex;justify-content:center;background:#e8557f;border-radius:24px;overflow:hidden}
+#trio svg{width:33.3%;height:auto;display:block}
+@media(min-width:760px){#home{grid-template-columns:1fr 1.15fr;min-height:calc(100svh - 60px)}}
+</style>
+<header><h1>Hijab Style Studio</h1><button id="homeb" hidden></button><button id="lang"></button></header>
+<section id="home">
+  <div><h2 id="ht"></h2><p id="hp"></p><div class="go"><button class="main" id="play"></button><button id="free"></button></div><p id="best"></p></div>
+  <div id="trio"></div>
+</section>
+<style>
+#game{display:grid;max-width:1100px;margin:auto}
+#stage{position:relative;height:44svh;min-height:300px;overflow:hidden}
+#stage svg{width:100%;height:100%;display:block}
+#ask{background:var(--paper);padding:10px 16px}
+#ask b{display:flex;justify-content:space-between;gap:12px}
+#tabs{display:flex;overflow-x:auto;gap:6px;padding:10px 16px 6px}
+#tabs button{flex:none;background:transparent;font-weight:600}
+#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#opts{padding:4px 16px;min-height:158px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.row button[aria-pressed=true]{box-shadow:0 0 0 3px var(--hot);font-weight:600}
+.sw{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #fff}
+#cname{font-size:15px;margin-bottom:6px}
+#act{display:flex;gap:10px;padding:8px 16px 12px;position:sticky;bottom:0;background:var(--wall)}
+#act .main{flex:1}
+@media(min-width:760px){#game{grid-template-columns:1fr 1fr;padding:18px;column-gap:18px;grid-template-rows:auto auto 1fr auto}#stage{grid-row:1/5;height:calc(100svh - 96px);border-radius:24px}#ask{border-radius:16px}}
+dialog{border:0;border-radius:22px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:92svh;overflow:auto;padding:20px}
+dialog::backdrop{background:#4d0f2baa}
+.big{font:600 52px/1 Fraunces,Georgia,serif;color:var(--hot);margin:8px 0}
+.stars svg{width:34px;height:34px}
+.bar{display:grid;grid-template-columns:92px 1fr 52px;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar i{height:10px;border-radius:9px;background:#f5d3dc;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--hot)}
+.bar span:last-child{text-align:right}
+dialog ul{margin:12px 0;padding-left:20px}dialog li{margin:5px 0}
+dialog .go{display:flex;gap:10px;flex-wrap:wrap}dialog .go button{flex:1}dialog .go button:not(.main){background:#f9d9e1}
+</style>
+<section id="game" hidden>
+  <div id="stage"></div>
+  <div id="ask" aria-live="polite"></div>
+  <div id="tabs"></div>
+  <div id="opts"></div>
+  <div id="act"><button id="rand"></button><button class="main" id="done"></button></div>
+</section>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+let L=0; // 0 = English, 1 = Bahasa Melayu
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+if(store.get('hss-lang')==='1')L=1;
+
+const T={
+ title:['Dress her for the day','Gayakan dia untuk hari ini'],
+ intro:['Five clients visit your studio. Read what each one needs, match her hijab, outfit, shoes and bag, then see what the style advisor says.','Lima pelanggan datang ke studio anda. Baca keperluan mereka, padankan tudung, baju, kasut dan beg, kemudian lihat komen penasihat gaya.'],
+ play:['Start game','Mula main'],free:['Free style','Gaya bebas'],best:['Your best score: ','Markah terbaik anda: '],home:['Home','Utama'],
+ rand:['Surprise me','Rawak'],done:['Show my look','Tunjuk gaya'],check:['Ask the advisor','Tanya penasihat'],
+ client:['Client','Pelanggan'],freeT:['Free style','Gaya bebas'],freeS:['Mix anything you like, then ask the advisor about your colours.','Padankan apa sahaja, kemudian tanya penasihat tentang warna anda.'],
+ next:['Next client','Pelanggan seterusnya'],finish:['See final score','Lihat markah akhir'],retry:['Try again','Cuba lagi'],back:['Keep styling','Sambung gaya'],again:['Play again','Main lagi'],copy:['Copy score to share','Salin markah untuk kongsi'],copied:['Copied','Sudah disalin'],nocopy:['Could not copy','Tidak dapat salin'],
+ colours:['Colours','Warna'],mood:['Her taste','Citarasa'],final:['Your studio score','Markah studio anda'],
+ allgood:['Every piece is right. Nothing to change!','Semua padanan tepat. Tiada yang perlu diubah!']};
+const t=k=>T[k][L];
+
+// name, hex, hue (null = neutral)
+const COL={black:[['Black','Hitam'],'#26222b',null],white:[['White','Putih'],'#fbf8f3',null],cream:[['Cream','Krim'],'#f0dfc0',null],taupe:[['Taupe','Coklat lembut'],'#a98570',null],
+ pink:[['Dusty pink','Merah jambu lembut'],'#dd93a4',345],maroon:[['Maroon','Merah manggis'],'#861f3a',342],mustard:[['Mustard','Kuning mustard'],'#dca22c',42],sage:[['Sage green','Hijau sage'],'#9db48c',95],
+ emerald:[['Emerald','Hijau zamrud'],'#0f7a5c',160],blue:[['Baby blue','Biru muda'],'#9cc7e4',205],navy:[['Navy','Biru gelap'],'#24386b',222],lilac:[['Lilac','Ungu lembut'],'#b9a2d8',265]};
+const PARTS={
+ hijab:{n:['Hijab','Tudung'],o:{bawal:['Square (bawal)','Bawal'],shawl:['Shawl','Selendang'],instant:['Instant','Sarung segera'],labuh:['Long','Labuh']}},
+ outfit:{n:['Outfit','Baju'],o:{kurung:['Baju kurung','Baju kurung'],abaya:['Abaya','Abaya'],kaftan:['Kaftan','Kaftan'],blouse:['Blouse and wide pants','Blaus dan seluar lebar'],cardigan:['Dress and long cardigan','Dress dan kardigan panjang'],sport:['Sport set','Set sukan']}},
+ pattern:{n:['Pattern','Corak'],o:{plain:['Plain','Kosong'],floral:['Floral','Bunga'],stripe:['Stripes','Jalur']}},
+ shoes:{n:['Shoes','Kasut'],o:{heels:['Heels','Tumit tinggi'],flats:['Flats','Kasut rata'],sneakers:['Sneakers','Kasut sukan'],sandals:['Sandals','Sandal']}},
+ bag:{n:['Bag','Beg'],o:{clutch:['Clutch','Klac'],sling:['Sling bag','Beg silang'],tote:['Tote bag','Beg tote'],backpack:['Backpack','Beg galas']}}};
+const SKIN=['#f6d3b6','#e3ad84','#c0835a','#80502f'];
+
+// Each list: accepted choices. The first in outfit is the best one, others get part marks.
+const CL=[
+{n:'Aina',s:1,bg:'#8fc7a8',sc:'raya',say:['It is Hari Raya and we are visiting family. I want a traditional look with a rich, festive colour.','Hari Raya, kami nak beraya rumah saudara. Saya mahu gaya tradisional dengan warna meriah.'],outfit:['kurung','kaftan'],hijab:['bawal','shawl'],pattern:['floral','plain'],shoes:['heels','flats'],bag:['clutch','sling'],col:['emerald','maroon','mustard','navy'],why:['Baju kurung is the classic Raya choice.','Baju kurung ialah pilihan klasik Raya.']},
+{n:'Sofia',s:0,bg:'#a9c4e6',sc:'office',say:['I have a job interview this morning! I must look neat and serious. No busy patterns, please.','Saya ada temuduga pagi ini! Saya mesti nampak kemas dan serius. Jangan corak sarat.'],outfit:['blouse','kurung'],hijab:['bawal','instant'],pattern:['plain'],shoes:['heels','flats'],bag:['tote'],col:['navy','black','taupe','blue'],why:['A blouse with wide pants looks sharp for an interview.','Blaus dengan seluar lebar nampak kemas untuk temuduga.']},
+{n:'Mei Hana',s:0,bg:'#f3c78f',sc:'cafe',say:['Coffee with my best friends. I want something relaxed and soft, with sweet pastel colours.','Minum kopi dengan kawan baik. Saya mahu gaya santai dan lembut, warna pastel manis.'],outfit:['cardigan','blouse'],hijab:['shawl','instant'],pattern:['plain','stripe'],shoes:['sneakers','flats'],bag:['sling','tote'],col:['pink','lilac','blue','sage'],why:['A long cardigan is easy and pretty for a café day.','Kardigan panjang selesa dan cantik untuk ke kafe.']},
+{n:'Zara',s:2,bg:'#cdb5e4',sc:'wedding',say:["My cousin's wedding is tonight! I want to look elegant and flowing, but not in white. That is for the bride.",'Malam ini majlis kahwin sepupu saya! Saya mahu nampak anggun, tapi bukan putih. Itu untuk pengantin.'],outfit:['kaftan','kurung'],hijab:['shawl'],pattern:['plain','floral'],shoes:['heels'],bag:['clutch'],col:['maroon','emerald','lilac','pink','navy'],why:['A flowing kaftan is made for a wedding night.','Kaftan yang beralun memang sesuai untuk majlis kahwin.']},
+{n:'Liyana',s:2,bg:'#a7d6ec',sc:'hill',say:['We are hiking up a hill at sunrise. I need to move easily, and I need free hands.','Kami nak mendaki bukit waktu matahari terbit. Saya perlu mudah bergerak dan tangan bebas.'],outfit:['sport'],hijab:['instant'],pattern:['plain','stripe'],shoes:['sneakers'],bag:['backpack'],col:['blue','navy','sage','black'],why:['Only the sport set lets her climb comfortably.','Hanya set sukan selesa untuk mendaki.']},
+{n:'Nadia',s:1,bg:'#8fd8d6',sc:'beach',say:['A windy walk on the beach. It is hot, so give me light colours and shoes for the sand.','Berjalan di pantai yang berangin. Cuaca panas, jadi beri warna cerah dan kasut untuk pasir.'],outfit:['kaftan','cardigan'],hijab:['instant','shawl'],pattern:['floral','stripe'],shoes:['sandals'],bag:['tote','sling'],col:['white','cream','blue','mustard','pink'],why:['A loose kaftan keeps her cool in the heat.','Kaftan longgar menyejukkan badan waktu panas.']},
+{n:'Farah',s:3,bg:'#e6b59a',sc:'library',say:['First day at university! I walk a lot and carry many books. Casual, but still tidy.','Hari pertama di universiti! Saya banyak berjalan dan bawa banyak buku. Santai tapi kemas.'],outfit:['blouse','cardigan','kurung'],hijab:['bawal','instant','shawl'],pattern:['stripe','plain'],shoes:['sneakers','flats'],bag:['backpack','tote'],col:['mustard','sage','navy','cream','taupe'],why:['A blouse and wide pants are easy for a long campus day.','Blaus dan seluar lebar selesa untuk hari yang panjang di kampus.']},
+{n:'Maryam',s:3,bg:'#b9b0dd',sc:'mosque',say:['I am going to a religious class at the mosque. I like full, simple and calm clothes.','Saya nak ke kelas agama di masjid. Saya suka pakaian labuh, ringkas dan tenang.'],outfit:['abaya','kurung'],hijab:['labuh'],pattern:['plain'],shoes:['flats','sandals'],bag:['tote','sling'],col:['black','taupe','cream','navy','sage'],why:['An abaya is full, simple and calm, just as she asked.','Abaya labuh, ringkas dan tenang, seperti yang diminta.']}];
+
+// ---------- drawing ----------
+const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
+let uid=0;
+const mir=s=>s+`<g transform="translate(300) scale(-1,1)">${s}</g>`;
+function figure(k){
+ const id='p'+(++uid),o=COL[k.outfitC][1],h=COL[k.hijabC][1],b=COL[k.bagC][1],sk=SKIN[k.skin],od=shade(o,.82),hd=shade(h,.8),bd=shade(b,.72),
+ light=['white','cream','mustard','blue','sage','pink'].includes(k.outfitC),pc=light?shade(o,.68):shade(o,1.55),
+ pat=k.pattern==='plain'?'':`<pattern id="${id}" width="${k.pattern==='floral'?34:14}" height="34" patternUnits="userSpaceOnUse">${k.pattern==='floral'?`<g fill="${pc}"><circle cx="9" cy="5" r="4"/><circle cx="4" cy="10" r="4"/><circle cx="14" cy="10" r="4"/><circle cx="6" cy="15" r="4"/><circle cx="12" cy="15" r="4"/><circle cx="26" cy="27" r="3"/></g><circle cx="9" cy="10" r="2.5" fill="#ffc233"/><path d="M22 20q6-7 9 0q-5 4-9 0" fill="${pc}"/>`:`<path d="M4 0V34" stroke="${pc}" stroke-width="3"/>`}</pattern>`,
+ P=(d,f)=>`<path d="${d}" fill="${f}"/>`+(pat&&f===o?`<path d="${d}" fill="url(#${id})"/>`:''),
+ S=(d,c='#0002',w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
+ arm=P('M114 158Q92 166 86 226L74 312L100 318L118 236Z',o)+S('M75 306L100 312'),wide=P('M114 158Q90 168 82 226L60 314L102 324L118 236Z',o)+S('M62 306L103 316','#ffc233',4),
+ hand=mir(`<path d="M76 308h22v14q-2 14-11 14t-11-14z" fill="${sk}"/>`);
+ const body={
+ kurung:P('M98 380H202L212 516H88Z',od)+S('M122 400L116 514M150 400V514M178 400L184 514')+mir(arm)+P('M112 157Q150 146 188 157L200 250L212 402H88L100 250Z',o)+S('M89 394H211','#0003',3)+S('M108 250Q104 320 104 390M192 250Q196 320 196 390'),
+ abaya:mir(wide)+P('M112 157Q150 146 188 157L198 260L228 518H72L102 260Z',o)+S('M150 170V516','#ffc233',4)+S('M112 290L98 514M188 290L202 514'),
+ kaftan:P('M110 156Q150 146 190 156Q226 220 240 316L202 336L216 518H84L98 336L60 316Q74 220 110 156Z',o)+S('M98 336Q112 280 118 236M202 336Q188 280 182 236M128 300L112 514M172 300L188 514')+`<path d="M108 262Q150 276 192 262L193 274Q150 289 107 274Z" fill="#ffc233"/><circle cx="150" cy="276" r="8" fill="#fff" stroke="#d6930a" stroke-width="3"/>`,
+ blouse:P('M106 290H194L212 516H157L150 350L143 516H88Z',shade(o,.55))+S('M122 320L114 512M178 320L186 512','#0003')+mir(arm)+P('M112 157Q150 146 188 157L197 250L204 314Q150 328 96 314L103 250Z',o)+S('M150 170V318')+[210,238,266,294].map(y=>`<circle cx="156" cy="${y}" r="2.6" fill="#fff" stroke="#0004"/>`).join(''),
+ cardigan:P('M112 157Q150 146 188 157L200 516H100Z',k.outfitC==='white'||k.outfitC==='cream'?'#c9a991':'#fdf4e6')+S('M136 270L130 512M164 270L170 512','#0001')+mir(arm+P('M112 157L136 152L130 300L126 470H84L100 250Z',o)+S('M136 156L130 300L126 468','#0003',3)+S('M92 340H120','#0003')),
+ sport:P('M108 320H192L190 500H158L150 360L142 500H110Z',shade(o,.6))+mir(S('M114 330L117 498','#fff',4))+mir(arm+S('M106 170Q92 196 88 232L79 306','#fff',5))+P('M112 157Q150 146 188 157L198 250L204 352Q150 364 96 352L102 250Z',o)+S('M150 170V250','#fff',3)+S('M98 338Q150 350 202 338','#0003')}[k.outfit];
+ const foot={heels:`<path d="M112 510h22l4 20q-2 8-12 8h-8l-2-12-2 14h-5z" fill="${b}"/>`,flats:`<path d="M111 512h24l5 20q0 8-14 8t-16-8z" fill="${b}"/><path d="M117 512h14l1 9q-8 5-16 0z" fill="${sk}"/>`,
+ sneakers:`<path d="M110 508h26l6 20v8h-36v-8z" fill="${b}"/><path d="M105 533h38v8h-38z" fill="#fff"/><path d="M116 516l14 3M115 523l16 3" stroke="#fff" stroke-width="3"/>`,sandals:`<path d="M112 508h22l5 25q-14 9-30 0z" fill="${sk}"/><path d="M107 533h34v7h-34z" fill="${bd}"/><path d="M110 531L124 516L139 531" fill="none" stroke="${b}" stroke-width="6"/>`}[k.shoes];
+ const bagBack=k.bag==='backpack'?`<rect x="84" y="164" width="132" height="150" rx="34" fill="${b}"/><path d="M90 250h120" stroke="${bd}" stroke-width="5"/>`:'';
+ const bag={backpack:mir(`<path d="M118 160Q108 210 104 268" fill="none" stroke="${b}" stroke-width="11" stroke-linecap="round"/>`),
+ clutch:`<rect x="186" y="316" width="66" height="40" rx="7" fill="${b}"/><path d="M186 322L219 341L252 322" fill="none" stroke="${bd}" stroke-width="3"/><circle cx="219" cy="341" r="5" fill="#ffc233"/>`,
+ sling:`<path d="M112 164Q166 240 200 306" fill="none" stroke="${bd}" stroke-width="5"/><rect x="172" y="300" width="60" height="48" rx="12" fill="${b}"/><path d="M172 312q0 16 30 16t30-16" fill="none" stroke="${bd}" stroke-width="3"/><circle cx="202" cy="328" r="4" fill="#ffc233"/>`,
+ tote:`<path d="M198 366Q200 318 214 318T232 366" fill="none" stroke="${bd}" stroke-width="6"/><path d="M178 360h74l-6 84h-62z" fill="${b}"/><path d="M181 378h68" stroke="${bd}" stroke-width="3"/>`}[k.bag];
+ const H='M150 42C104 42 98 88 104 128',E='C202 88 196 42 150 42Z';
+ const hij={bawal:`<path d="${H}C102 148 82 160 78 190L150 268L222 190C218 160 198 148 196 128${E}" fill="${h}"/>`+S('M128 146Q104 176 92 200M172 146Q196 176 208 200M138 150Q136 200 148 254',hd,3),
+ shawl:`<path d="M170 170L212 176L222 330L184 336Z" fill="${hd}"/><path d="${H}C100 146 84 158 84 182Q104 226 156 222T216 182C216 158 200 146 196 128${E}" fill="${h}"/>`+S('M104 140Q150 184 198 150M94 166Q146 212 210 172M92 188Q140 224 206 190',hd,3)+S('M196 196L202 330',h,3),
+ instant:`<path d="${H}C104 146 86 154 82 186Q84 232 150 234T218 186C214 154 196 146 196 128${E}" fill="${h}"/>`+S('M112 152Q120 168 150 170T188 152M88 206Q112 226 150 226T212 206',hd,3),
+ labuh:`<path d="${H}C102 148 74 160 64 214L56 300Q150 356 244 300L236 214C226 160 198 148 196 128${E}" fill="${h}"/>`+S('M118 150Q96 210 88 300M182 150Q204 210 212 300M136 156Q128 230 130 318M164 156Q172 230 170 318',hd,3)}[k.hijab];
+ const face=`<ellipse cx="150" cy="99" rx="35" ry="42" fill="${hd}"/><ellipse cx="150" cy="101" rx="31" ry="38" fill="${sk}"/>
+ <path d="M129 86q8-6 15-1M156 85q7-5 15 1" fill="none" stroke="#3a2018" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#2c1611"><ellipse cx="137" cy="99" rx="4.2" ry="5.4"/><ellipse cx="163" cy="99" rx="4.2" ry="5.4"/></g><g fill="#fff"><circle cx="138.6" cy="97" r="1.6"/><circle cx="164.6" cy="97" r="1.6"/></g>
+ <path d="M129 97q7-8 14-1M157 96q7-7 14 1" fill="none" stroke="#2c1611" stroke-width="2.4" stroke-linecap="round"/>
+ <g fill="#e0496a" opacity=".32"><circle cx="129" cy="112" r="6"/><circle cx="171" cy="112" r="6"/></g>
+ <path d="M148 110q2 2 4 0" fill="none" stroke="#0004" stroke-width="2" stroke-linecap="round"/><path d="M140 119q10 11 20 0q-10 3-20 0z" fill="#b8264a"/>`;
+ return `<g>${pat?`<defs>${pat}</defs>`:''}<ellipse cx="150" cy="540" rx="92" ry="9" fill="#0002"/>${bagBack}${mir(foot)}${hand}${body}${bag}${hij}${face}</g>`;
+}
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+// Scenes are drawn in a 700 x 570 space, the figure stands in the middle
+const SC={
+ raya:()=>`<path d="M0 470H700V570H0z" fill="#5c9a78"/><path d="M40 470V250L140 170L240 250V470z" fill="#c9774a"/><path d="M20 256L140 150L260 256z" fill="#7a3a26"/><path d="M112 330h56v140h-56z" fill="#7a3a26"/>`+[430,520,610,680].map((x,i)=>`<path d="M${x} 0V${90+i%2*50}" stroke="#4d7f3a" stroke-width="3"/><path d="M${x} ${86+i%2*50}l30 32l-30 32l-30-32z" fill="#d6e27a" stroke="#6f9b32" stroke-width="4"/><path d="M${x-15} ${102+i%2*50}l30 32M${x+15} ${102+i%2*50}l-30 32" stroke="#6f9b32" stroke-width="4"/>`).join('')+[500,600].map(x=>`<path d="M${x} 470V390" stroke="#5a3420" stroke-width="7"/><path d="M${x-14} 366h28v28h-28z" fill="#8a4a24"/><path d="M${x} 330q18 22 0 36q-18-14 0-36" fill="#ffc233"/>`).join(''),
+ office:()=>`<path d="M0 470H700V570H0z" fill="#6d88b0"/><path d="M40 60H660V400H40z" fill="#dcecfb"/>`+[70,150,430,520,590].map((x,i)=>`<path d="M${x} ${170+i%3*45}h60V400h-60z" fill="#8fb0d6"/>`).join('')+`<path d="M40 60H660V400H40zM240 60V400M460 60V400" fill="none" stroke="#fff" stroke-width="12"/><path d="M500 420h170v18H500zM520 438h12v80h-12zM640 438h12v80h-12z" fill="#7a4a34"/><path d="M550 360h76v50h-76zM580 410h16v12h-16z" fill="#33405e"/>`,
+ cafe:()=>`<path d="M0 470H700V570H0z" fill="#b8733d"/><path d="M0 60H700V100H0z" fill="#d81e5b"/>${many(12,i=>i%2?'':`<path d="M${i*60} 60h60v40a30 24 0 0 1-60 0z" fill="#fff"/>`)}<path d="M50 180h160v18H50zM50 280h160v18H50z" fill="#8a4a24"/>${[70,120,170].map(x=>`<path d="M${x-14} 148h30v32h-30z" fill="#fff"/><path d="M${x-14} 236h28v44h-28z" fill="#8c3a2a"/>`).join('')}<path d="M500 380h160v14H500zM574 394h12v130h-12z" fill="#6b3a22"/><path d="M550 342h50v26q-4 12-25 12t-25-12z" fill="#fff"/><path d="M566 330q-8-14 0-26M584 330q-8-14 0-26" stroke="#fff" stroke-width="4" fill="none"/>`,
+ wedding:()=>`<path d="M0 480H700V570H0z" fill="#8f73b5"/><path d="M150 480V240a200 200 0 0 1 400 0V480" fill="#e5d6f4" stroke="#fff" stroke-width="10"/>${many(15,i=>{const a=Math.PI*(1+i/14),x=350+200*Math.cos(a),y=240+200*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="${24-i%3*4}" fill="${['#e8557f','#fff','#ffc233'][i%3]}"/><circle cx="${x}" cy="${y}" r="7" fill="#fff8"/>`})}${[70,630].map(x=>`<path d="M${x} 480V300" stroke="#fff" stroke-width="8"/><path d="M${x-10} 250h20v50h-20z" fill="#fff"/><path d="M${x} 214q14 20 0 32q-14-12 0-32" fill="#ffc233"/>`).join('')}`,
+ hill:()=>`<circle cx="560" cy="150" r="66" fill="#ffc233"/><path d="M0 330L170 160L330 330L520 220L700 350V570H0z" fill="#6fa58a"/><path d="M0 420Q200 340 400 420T700 400V570H0z" fill="#4c8a62"/><path d="M0 490Q350 450 700 490V570H0z" fill="#c7a26a"/>${[60,140,590,660].map(x=>`<path d="M${x} 330l38 100h-76z" fill="#2c6547"/><path d="M${x-5} 430h10v34h-10z" fill="#6b3a22"/>`).join('')}`,
+ beach:()=>`<circle cx="130" cy="110" r="52" fill="#ffe08a"/><path d="M0 300H700V460H0z" fill="#2e9fb0"/><path d="M0 350q40-16 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><path d="M0 440Q350 400 700 440V570H0z" fill="#f5dca6"/><path d="M590 480Q570 330 610 200" stroke="#8a5a34" stroke-width="16" fill="none"/>${[[-90,20],[-70,-50],[0,-80],[70,-50],[88,20]].map(([x,y])=>`<path d="M610 200Q${610+x*.5} ${200+y-34} ${610+x} ${200+y}Q${610+x*.5} ${200+y*.6} 610 200" fill="#2f7f52"/>`).join('')}`,
+ library:()=>`<path d="M0 480H700V570H0z" fill="#a9623f"/>${[20,470].map(x=>`<path d="M${x} 70h210v410h-210z" fill="#7a3f28"/>`+[90,185,280,375].map((y,r)=>`<path d="M${x+12} ${y}h186v82h-186z" fill="#5a2a1c"/>`+many(9,i=>`<path d="M${x+16+i*20} ${y+12+(i*7+r*5)%16}h16v${70-(i*7+r*5)%16}h-16z" fill="${['#d81e5b','#ffc233','#8fc7a8','#f7e3cf','#4b6fb0'][(i+r*2)%5]}"/>`)).join('')).join('')}`,
+ mosque:()=>`<circle cx="110" cy="100" r="36" fill="#fff3c9"/><circle cx="126" cy="92" r="32" fill="#b9b0dd"/><path d="M0 480H700V570H0z" fill="#8277b0"/><path d="M130 480V270H570V480z" fill="#f4effc"/><path d="M200 270C200 170 300 150 350 90C400 150 500 170 500 270z" fill="#3e9aa3"/><path d="M350 92V56" stroke="#ffc233" stroke-width="7"/>${[60,600].map(x=>`<path d="M${x} 480V170h40V480z" fill="#f4effc"/><path d="M${x-8} 172L${x+20} 100L${x+48} 172z" fill="#3e9aa3"/>`).join('')}${[155,235,435,515].map(x=>`<path d="M${x} 480V370a22 26 0 0 1 44 0V480z" fill="#a99bd6"/>`).join('')}`,
+ studio:()=>`<path d="M0 480H700V570H0z" fill="#b03158"/><path d="M40 130H230" stroke="#4d0f2b" stroke-width="7"/><path d="M50 130V500M220 130V500" stroke="#4d0f2b" stroke-width="7"/>${['#0f7a5c','#ffc233','#9cc7e4','#fff'].map((c,i)=>`<path d="M${66+i*38} 146h30l8 180h-46z" fill="${c}"/>`).join('')}<path d="M490 480V240a80 90 0 0 1 160 0V480z" fill="#fbe3ea" stroke="#ffc233" stroke-width="10"/><path d="M520 330L600 210M540 390L620 270" stroke="#fff" stroke-width="10"/>`};
+const scene=(bg,sc,k)=>`<svg viewBox="0 0 700 570" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${L?'Gaya semasa':'Current look'}"><path d="M0 0H700V570H0z" fill="${bg}"/>${SC[sc]()}<g transform="translate(200 8)">${figure(k)}</g></svg>`;
+
+// ---------- scoring ----------
+function pair(a,b){ // 0..1 colour harmony, with reason
+ const x=COL[a][2],y=COL[b][2];
+ if(a===b)return x===null?[.9,'same']:[.85,'same'];
+ if(x===null||y===null)return[1,'neutral'];
+ let d=Math.abs(x-y);d=Math.min(d,360-d);
+ return d<=50?[1,'near']:d>=140?[.9,'opp']:d>=100?[.6,'mix']:[.4,'clash'];
+}
+const WHY={same:['One colour from head to toe looks calm and tall. A small contrast would add life.','Satu warna dari atas ke bawah nampak tenang. Sedikit kontras akan lebih menyerlah.'],
+ neutral:['A neutral colour with your hijab and outfit always works.','Warna neutral pada tudung atau baju sentiasa menjadi.'],near:['Hijab and outfit are colour neighbours, so they blend softly.','Warna tudung dan baju berdekatan, jadi nampak lembut dan sepadan.'],
+ opp:['Hijab and outfit are opposite colours: bold and lively.','Warna tudung dan baju berlawanan: berani dan ceria.'],mix:['Hijab and outfit are a brave mix. A neutral hijab is safer.','Padanan tudung dan baju agak berani. Tudung warna neutral lebih selamat.'],
+ clash:['Hijab and outfit colours compete. Try cream, taupe, white or black for one of them.','Warna tudung dan baju bersaing. Cuba krim, coklat lembut, putih atau hitam untuk salah satu.']};
+function harmony(k){const a=pair(k.hijabC,k.outfitC),b=pair(k.bagC,k.outfitC);return[a[0]*.7+b[0]*.3,a[1],b[0]]}
+function judge(c,k){
+ const r=[],tips=[],nm=(p,v)=>PARTS[p].o[v][L],orr=L?' atau ':' or ';
+ const add=(l,max,f)=>r.push([l,max,Math.round(max*f)]);
+ const i=c.outfit.indexOf(k.outfit);add(PARTS.outfit.n[L],30,i===0?1:i>0?.75:.15);
+ if(i!==0)tips.push(c.why[L]);
+ for(const[p,m]of[['hijab',15],['shoes',10],['bag',10],['pattern',5]]){const ok=c[p].includes(k[p]);add(PARTS[p].n[L],m,ok?1:.2);
+  if(!ok)tips.push(`${PARTS[p].n[L]}: ${L?'cuba':'try'} ${c[p].map(v=>nm(p,v).toLowerCase()).join(orr)}.`)}
+ const h=harmony(k);add(t('colours'),20,h[0]);
+ if(h[0]<.88||h[1]==='mix'||h[1]==='clash')tips.push(h[2]<.7&&!['mix','clash'].includes(h[1])?(L?'Warna beg dan kasut lari sedikit. Cuba warna neutral.':'The bag and shoe colour fights the outfit. Try a neutral one.'):WHY[h[1]][L]);
+ const o=c.col.includes(k.outfitC);add(t('mood'),10,o?1:c.col.includes(k.hijabC)?.6:.1);
+ if(!o)tips.push(`${L?'Warna baju yang dia suka':'Outfit colours she would love'}: ${c.col.map(x=>COL[x][0][L].toLowerCase()).join(', ')}.`);
+ return{r,tips,sum:r.reduce((a,x)=>a+x[2],0),h};
+}
+const starN=s=>s>=90?3:s>=70?2:s>=45?1:0;
+const stars=s=>`<div class="stars" role="img" aria-label="${starN(s)} / 3">${many(3,i=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${i<starN(s)?'#ffc233':'#f1cfd8'}" stroke="#4d0f2b" stroke-width="1.2"/></svg>`)}</div>`;
+
+// ---------- game ----------
+const START={hijab:'instant',hijabC:'cream',outfit:'cardigan',outfitC:'taupe',pattern:'plain',shoes:'flats',bag:'sling',bagC:'black',skin:1};
+let G={on:false,free:false,list:[],i:0,scores:[],k:{...START},tab:'outfit'};
+const keys=Object.keys,pick=a=>a[Math.floor(Math.random()*a.length)];
+const cur=()=>CL[G.list[G.i]];
+function start(free){
+ const a=CL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ G={on:true,free,list:a.slice(0,5),i:0,scores:[],k:{...START},tab:'outfit'};client();
+}
+function client(){G.k={...START,skin:G.free?1:cur().s};G.tab='outfit';draw();scrollTo(0,0)}
+function stage(){const c=G.free?{bg:'#e8809c',sc:'studio'}:cur();$('stage').innerHTML=scene(c.bg,c.sc,G.k)}
+function draw(){
+ document.documentElement.lang=L?'ms':'en';
+ $('lang').textContent=L?'English':'Melayu';$('homeb').textContent=t('home');
+ $('home').hidden=G.on;$('game').hidden=!G.on;$('homeb').hidden=!G.on;
+ if(!G.on){
+  $('ht').textContent=t('title');$('hp').textContent=t('intro');$('play').textContent=t('play');$('free').textContent=t('free');
+  const b=store.get('hss-best');$('best').textContent=b?t('best')+b+' / 500':'';
+  $('trio').innerHTML=[{hijab:'shawl',hijabC:'cream',outfit:'kaftan',outfitC:'emerald',pattern:'floral',shoes:'heels',bag:'clutch',bagC:'mustard',skin:2},{hijab:'bawal',hijabC:'pink',outfit:'kurung',outfitC:'maroon',pattern:'floral',shoes:'heels',bag:'sling',bagC:'cream',skin:0},{hijab:'instant',hijabC:'navy',outfit:'cardigan',outfitC:'mustard',pattern:'plain',shoes:'sneakers',bag:'tote',bagC:'navy',skin:3}].map(k=>`<svg viewBox="40 10 230 545" aria-hidden="true">${figure(k)}</svg>`).join('');
+  return}
+ stage();
+ $('ask').innerHTML=G.free?`<b>${t('freeT')}</b><p>${t('freeS')}</p>`:`<b><span>${cur().n}</span><span>${t('client')} ${G.i+1} / 5</span></b><p>${cur().say[L]}</p>`;
+ const tabs=['outfit','hijab','pattern','shoes','bag'];
+ $('tabs').innerHTML=tabs.map(p=>`<button data-tab="${p}" aria-pressed="${G.tab===p}">${PARTS[p].n[L]}</button>`).join('')+(G.free?`<button data-tab="skin" aria-pressed="${G.tab==='skin'}">${L?'Warna kulit':'Skin tone'}</button>`:'');
+ const p=G.tab,ck={outfit:'outfitC',hijab:'hijabC',shoes:'bagC',bag:'bagC'}[p];let h='';
+ if(p==='skin')h=`<div class="row">${SKIN.map((c,i)=>`<button class="sw" style="background:${c}" data-k="skin" data-v="${i}" aria-pressed="${G.k.skin===i}" aria-label="${L?'Warna kulit':'Skin tone'} ${i+1}"></button>`).join('')}</div>`;
+ else h=`<div class="row">${keys(PARTS[p].o).map(v=>`<button data-k="${p}" data-v="${v}" aria-pressed="${G.k[p]===v}">${PARTS[p].o[v][L]}</button>`).join('')}</div>`;
+ if(ck)h+=`<p id="cname">${ck==='bagC'?(L?'Warna kasut dan beg':'Shoes and bag colour'):(L?'Warna':'Colour')}: <b>${COL[G.k[ck]][0][L]}</b></p><div class="row">${keys(COL).map(c=>`<button class="sw" style="background:${COL[c][1]}" data-k="${ck}" data-v="${c}" aria-pressed="${G.k[ck]===c}" aria-label="${COL[c][0][L]}"></button>`).join('')}</div>`;
+ $('opts').innerHTML=h;$('rand').textContent=t('rand');$('done').textContent=G.free?t('check'):t('done');
+}
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+let mode='';
+function show(m){
+ mode=m;const d=$('dlg');let h='';
+ if(m==='free'){const x=harmony(G.k),s=Math.round(x[0]*100);
+  h=`<h2>${L?'Kata penasihat':'The advisor says'}</h2><div class="big">${s}%</div><p>${L?'padanan warna':'colour match'}</p>${list([WHY[x[1]][L],x[2]<.7?(L?'Warna beg dan kasut lari sedikit. Cuba warna neutral.':'The bag and shoe colour fights the outfit. Try a neutral one.'):(L?'Beg dan kasut sepadan dengan baju.':'Bag and shoes go well with the outfit.')])}<div class="go"><button class="main" data-a="close">${t('back')}</button></div>`}
+ if(m==='score'){const j=judge(cur(),G.k);G.now=j.sum;
+  h=`<h2>${[['Not quite her style','Belum kena gayanya'],['A good start','Permulaan yang baik'],['She looks lovely','Dia nampak cantik'],['Perfect match!','Padanan sempurna!']][starN(j.sum)][L]}</h2>${stars(j.sum)}<div class="big">${j.sum} / 100</div>${j.r.map(([l,mx,v])=>`<div class="bar"><span>${l}</span><i style="--w:${v/mx*100}%"></i><span>${v} / ${mx}</span></div>`).join('')}${j.tips.length?list(j.tips.slice(0,4)):`<p style="margin:12px 0">${t('allgood')}</p>`}<div class="go"><button data-a="close">${t('retry')}</button><button class="main" data-a="next">${G.i<4?t('next'):t('finish')}</button></div>`}
+ if(m==='end'){const s=G.scores.reduce((a,b)=>a+b,0);
+  const rank=[['Style beginner','Pelajar gaya'],['Style helper','Pembantu gaya'],['Style advisor','Penasihat gaya'],['Master stylist','Pakar gaya']][s>=450?3:s>=375?2:s>=275?1:0][L];
+  h=`<h2>${t('final')}</h2><div class="big">${s} / 500</div><p><b>${rank}</b></p>${G.scores.map((v,i)=>`<div class="bar"><span>${CL[G.list[i]].n}</span><i style="--w:${v}%"></i><span>${v}</span></div>`).join('')}<div class="go" style="margin-top:14px"><button data-a="copy">${t('copy')}</button><button class="main" data-a="again">${t('again')}</button></div>`}
+ d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;
+}
+$('dlg').addEventListener('cancel',e=>{if(mode==='end')e.preventDefault()});
+$('dlg').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close')$('dlg').close();
+ if(a==='next'){G.scores.push(G.now);if(G.i<4){G.i++;$('dlg').close();client()}else{const s=G.scores.reduce((x,y)=>x+y,0);if(s>(+store.get('hss-best')||0))store.set('hss-best',s);show('end')}}
+ if(a==='again'){$('dlg').close();start(false)}
+ if(a==='copy'){const s=G.scores.reduce((x,y)=>x+y,0),url=location.hostname.endsWith('github.io')?' '+location.href.split('#')[0]:'';
+  try{await navigator.clipboard.writeText((L?`Saya dapat ${s}/500 dalam Hijab Style Studio! Cuba kalahkan saya.`:`I scored ${s}/500 in Hijab Style Studio! Can you beat me?`)+url);b.textContent=t('copied')}catch{b.textContent=t('nocopy')}}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){const x=$('tabs').scrollLeft;G.tab=b.dataset.tab;draw();$('tabs').scrollLeft=x;$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;G.k[k]=k==='skin'?+v:v;const x=$('tabs').scrollLeft;draw();$('tabs').scrollLeft=x;$('opts').querySelector(`[data-k="${k}"][data-v="${v}"]`).focus({preventScroll:true})};
+$('rand').onclick=()=>{for(const p of keys(PARTS))G.k[p]=pick(keys(PARTS[p].o));for(const c of['hijabC','outfitC','bagC'])G.k[c]=pick(keys(COL));draw()};
+$('done').onclick=()=>show(G.free?'free':'score');
+$('play').onclick=()=>start(false);$('free').onclick=()=>start(true);
+$('homeb').onclick=()=>{G.on=false;draw();scrollTo(0,0)};
+$('lang').onclick=()=>{L=1-L;store.set('hss-lang',L);draw()};
+const hot=window.claude?.hot;hot?.snapshot(()=>({G,L}));
+const boot=d=>{if(d?.G){G=d.G;L=d.L}draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+
+}
+</script>
+</body>
+</html>
