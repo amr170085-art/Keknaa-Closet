@@ -1,4 +1,4 @@
-# Hijab Style Studio
+# Keknaa'Closet
 
 A free fashion dress-up game with a realistic drawn model. English and Bahasa Melayu.
 

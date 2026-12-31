@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hijab Style Studio</title>
+<title>Keknaa'Closet</title>
 <meta name="claude:search" content="A detailed hijab fashion dress-up game. The player dresses a realistic drawn model piece by piece from 96 dresses, tops, jeans, skirts, coats, hijabs, shoes and bags, in any colour, 13 patterns and 7 fabrics, with jewellery, piercings and makeup. Dress up freely and save looks, or style five clients for a score from the advisor. Pink boutique look, upbeat music, English and Bahasa Melayu.">
 <meta name="description" content="Dress a realistic model with 96 clothes, hijabs, shoes and bags, in any colour, with makeup and jewellery. Free, English and Bahasa Melayu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,7 +33,7 @@ header button{padding:8px 10px;font-size:15px;background:#6e2444;color:#fff}
 #trio svg{width:33.3%;height:auto;display:block}
 @media(min-width:760px){#home{grid-template-columns:1fr 1.15fr;min-height:calc(100svh - 60px)}}
 </style>
-<header><h1>Hijab Style Studio</h1><button id="homeb" hidden></button><button id="mus"></button><button id="lang"></button></header>
+<header><h1>Keknaa'Closet</h1><button id="homeb" hidden></button><button id="mus"></button><button id="lang"></button></header>
 <section id="home">
   <div><h2 id="ht"></h2><p id="hp"></p><div class="go"><button class="main" id="free"></button><button id="play"></button></div><p id="best"></p></div>
   <div id="trio"></div>
@@ -596,9 +596,9 @@ function show(m){mode=m;const d=$('dlg');let h='';
 const note=(en,ms)=>{G.need=L?ms:en;draw()};
 const saveLooks=()=>store.set('hss-looks',JSON.stringify(looks));
 function picture(){const place=G.k.place,box=document.createElement('div');
- box.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 600 800"><defs>${$('defs').innerHTML}<filter id="far"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M0 0H600V800H0z" fill="${PLACE[place][2]}"/><g filter="url(#far)" transform="translate(-215 -10) scale(1.470)">${SC[place]()}</g><g transform="translate(120 28)">${figure(G.k)}</g><text x="300" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#fff" stroke="#4d0f2b" stroke-width="3" paint-order="stroke">Hijab Style Studio</text></svg>`;
+ box.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 600 800"><defs>${$('defs').innerHTML}<filter id="far"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M0 0H600V800H0z" fill="${PLACE[place][2]}"/><g filter="url(#far)" transform="translate(-215 -10) scale(1.470)">${SC[place]()}</g><g transform="translate(120 28)">${figure(G.k)}</g><text x="300" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#fff" stroke="#4d0f2b" stroke-width="3" paint-order="stroke">Keknaa'Closet</text></svg>`;
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(box.firstChild)],{type:'image/svg+xml'})),im=new Image(),bad=()=>{URL.revokeObjectURL(url);note('The picture could not be saved on this device.','Gambar tidak dapat disimpan pada peranti ini.')};
- im.onerror=bad;im.onload=()=>{try{const c=document.createElement('canvas');c.width=1080;c.height=1440;c.getContext('2d').drawImage(im,0,0,1080,1440);c.toBlob(b=>{if(!b)return bad();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hijab-style-look.png';document.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(a.href);URL.revokeObjectURL(url)},5000);note('Picture saved to your downloads.','Gambar disimpan dalam muat turun anda.')},'image/png')}catch{bad()}};im.src=url}
+ im.onerror=bad;im.onload=()=>{try{const c=document.createElement('canvas');c.width=1080;c.height=1440;c.getContext('2d').drawImage(im,0,0,1080,1440);c.toBlob(b=>{if(!b)return bad();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='keknaa-closet-look.png';document.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(a.href);URL.revokeObjectURL(url)},5000);note('Picture saved to your downloads.','Gambar disimpan dalam muat turun anda.')},'image/png')}catch{bad()}};im.src=url}
 async function act(a,b){const d=$('dlg');
  if(a==='close')d.close();
  if(a==='save'){if(looks.length>=24)return note('You have 24 looks. Delete one first.','Anda sudah ada 24 gaya. Padam satu dahulu.');looks.unshift(clean(G.k));saveLooks();note('Look saved.','Gaya disimpan.')}
@@ -609,7 +609,7 @@ async function act(a,b){const d=$('dlg');
  if(a==='next'&&mode==='score'){mode='';G.scores.push(G.now);if(G.i<4){G.i++;d.close();client(true)}else{const s=G.scores.reduce((x,y)=>x+y,0);if(s>(+store.get('hss-best3')||0))store.set('hss-best3',s);show('end')}}
  if(a==='again'){d.close();start(false)}
  if(a==='copy'){const s=G.scores.reduce((x,y)=>x+y,0),url=location.hostname.endsWith('github.io')?' '+location.href.split('#')[0]:'';
-  try{await navigator.clipboard.writeText((L?`Saya dapat ${s}/500 dalam Hijab Style Studio! Cuba kalahkan saya.`:`I scored ${s}/500 in Hijab Style Studio! Can you beat me?`)+url);b.textContent=t('copied')}catch{b.textContent=t('nocopy')}}}
+  try{await navigator.clipboard.writeText((L?`Saya dapat ${s}/500 dalam Keknaa'Closet! Cuba kalahkan saya.`:`I scored ${s}/500 in Keknaa'Closet! Can you beat me?`)+url);b.textContent=t('copied')}catch{b.textContent=t('nocopy')}}}
 for(const i of['dlg','ask'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b)});
 $('dlg').addEventListener('cancel',e=>{if(mode==='end')e.preventDefault()});
 $('dlg').addEventListener('close',()=>{if(mode==='end'&&G.scores.length===5){G.on=false;draw();music()}});
