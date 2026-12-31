@@ -1,12 +1,14 @@
 # Hijab Style Studio
 
-A free fashion matching game. Dress five clients in hijab outfits, then get a score and tips from the style advisor.
+A free fashion matching game with a realistic model. Dress five clients piece by piece, then get a score and tips from the style advisor.
 
-- Choose the hijab, outfit, pattern, shoes, bag and colours
-- Eight clients, five in each game (Hari Raya, interview, wedding, hiking and more)
+- Start from plain inner clothes and add a dress, or a top and bottom, then a layer, hijab, shoes and bag
+- 12 colours for every piece, with floral, striped and songket patterns
+- Glasses, brooch, watch, lipstick and skin tone
+- Close-up view to see the hijab and face
+- An original fun song, with a music button to turn it off
 - Free style mode, with colour advice
-- English and Bahasa Melayu
-- Works on phones, tablets and computers
+- English and Bahasa Melayu, for phones, tablets and computers
 
 ## Play
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hijab Style Studio</title>
-<meta name="claude:search" content="A hijab fashion dress-up and outfit matching game. The player reads what each client needs, picks a hijab, outfit, shoes, bag, colours and pattern, then a style advisor gives a score and tips. Illustrated pink boutique look, in English and Bahasa Melayu, with a free style mode.">
+<meta name="claude:search" content="A hijab fashion dress-up and outfit matching game. The player reads what each client needs, dresses a detailed model piece by piece with dress, top, bottom, outer layer, hijab, shoes, bag, colours and patterns, then a style advisor gives a score and tips. Illustrated pink boutique look, in English and Bahasa Melayu, with music a free style mode and an upbeat tune.">
 <meta name="description" content="Match hijab outfits for five clients and get tips from the style advisor. Free, English and Bahasa Melayu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;600&display=swap">
@@ -23,8 +23,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <body>
 <style>
 header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px}
-header h1{font-size:22px;flex:1}
-header button{background:#6e2444;color:#fff}
+header h1{font-size:20px;flex:1;line-height:1}
+header button{padding:8px 10px;font-size:15px;background:#6e2444;color:#fff}
 #home{max-width:1000px;margin:auto;padding:20px 16px 32px;display:grid;gap:20px;align-items:center}
 #home h2{font-size:clamp(34px,8vw,52px)}
 #home p{margin:12px 0 18px;max-width:46ch;font-size:17px}
@@ -33,28 +33,40 @@ header button{background:#6e2444;color:#fff}
 #trio svg{width:33.3%;height:auto;display:block}
 @media(min-width:760px){#home{grid-template-columns:1fr 1.15fr;min-height:calc(100svh - 60px)}}
 </style>
-<header><h1>Hijab Style Studio</h1><button id="homeb" hidden></button><button id="lang"></button></header>
+<header><h1>Hijab Style Studio</h1><button id="homeb" hidden></button><button id="mus"></button><button id="lang"></button></header>
 <section id="home">
   <div><h2 id="ht"></h2><p id="hp"></p><div class="go"><button class="main" id="play"></button><button id="free"></button></div><p id="best"></p></div>
   <div id="trio"></div>
 </section>
 <style>
-#game{display:grid;max-width:1100px;margin:auto}
-#stage{position:relative;height:44svh;min-height:300px;overflow:hidden}
-#stage svg{width:100%;height:100%;display:block}
+#game{display:grid;max-width:1180px;margin:auto}
+#stage{position:sticky;top:0;z-index:2;height:44svh;min-height:300px;overflow:hidden;background:#d9a9b6}
+#stage>div{position:absolute;inset:0}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#back svg{filter:blur(3px);transform:scale(1.04)}
+#light{background:radial-gradient(ellipse at 45% 25%,#fff5 0,#fff0 45%,#2b081a55 100%)}
+#who svg{transform-origin:50% 7%;transition:transform .45s ease}
+#who.near svg{transform:scale(2.5)}
+#zoom{position:absolute;right:10px;bottom:10px;z-index:2;background:#fffffff0;font-weight:600}
 #ask{background:var(--paper);padding:10px 16px}
 #ask b{display:flex;justify-content:space-between;gap:12px}
-#tabs{display:flex;overflow-x:auto;gap:6px;padding:10px 16px 6px}
-#tabs button{flex:none;background:transparent;font-weight:600}
+#need{color:#a30f40;font-weight:600}
+#tabs{display:flex;overflow-x:auto;gap:4px;padding:10px 16px 6px}
+#tabs button{flex:none;background:transparent;font-weight:600;padding:8px 12px}
 #tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-#opts{padding:4px 16px;min-height:158px}
+#tabs button.on::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-left:6px;vertical-align:middle}
+#tabs button[aria-pressed=true].on::after{background:var(--gold)}
+#opts{padding:4px 16px;min-height:220px}
+#cards{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px}
+#cards button{flex:none;width:98px;padding:6px 6px 8px;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:4px}
+#cards svg{width:80px;height:80px;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.row button[aria-pressed=true]{box-shadow:0 0 0 3px var(--hot);font-weight:600}
+[data-k][aria-pressed=true]{box-shadow:0 0 0 3px var(--hot);font-weight:600}
 .sw{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #fff}
-#cname{font-size:15px;margin-bottom:6px}
-#act{display:flex;gap:10px;padding:8px 16px 12px;position:sticky;bottom:0;background:var(--wall)}
-#act .main{flex:1}
-@media(min-width:760px){#game{grid-template-columns:1fr 1fr;padding:18px;column-gap:18px;grid-template-rows:auto auto 1fr auto}#stage{grid-row:1/5;height:calc(100svh - 96px);border-radius:24px}#ask{border-radius:16px}}
+.lab{font-size:15px;margin:4px 0 6px}
+#act{display:flex;gap:8px;padding:8px 16px 12px;position:sticky;bottom:0;background:var(--wall);z-index:3}
+#act button{padding:8px 12px}#act .main{flex:1}
+@media(min-width:760px){#game{grid-template-columns:1fr 1fr;padding:18px;column-gap:18px;grid-template-rows:auto auto 1fr auto}#stage{position:relative;grid-row:1/5;height:calc(100svh - 96px);border-radius:24px}#ask{border-radius:16px}#who.near svg{transform:scale(1.9)}}
 dialog{border:0;border-radius:22px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:92svh;overflow:auto;padding:20px}
 dialog::backdrop{background:#4d0f2baa}
 .big{font:600 52px/1 Fraunces,Georgia,serif;color:var(--hot);margin:8px 0}
@@ -65,12 +77,19 @@ dialog::backdrop{background:#4d0f2baa}
 dialog ul{margin:12px 0;padding-left:20px}dialog li{margin:5px 0}
 dialog .go{display:flex;gap:10px;flex-wrap:wrap}dialog .go button{flex:1}dialog .go button:not(.main){background:#f9d9e1}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="vol"><stop offset="0" stop-color="#12040a" stop-opacity=".42"/><stop offset=".2" stop-color="#12040a" stop-opacity=".06"/><stop offset=".36" stop-color="#fff" stop-opacity=".17"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#12040a" stop-opacity=".14"/><stop offset="1" stop-color="#12040a" stop-opacity=".48"/></linearGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".45" stop-color="#d9a93c"/><stop offset=".6" stop-color="#fff1bd"/><stop offset="1" stop-color="#a8761a"/></linearGradient>
+<radialGradient id="iris"><stop offset=".35" stop-color="#3b2013"/><stop offset=".8" stop-color="#7a4a28"/><stop offset="1" stop-color="#3b2013"/></radialGradient>
+<pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H1.5V1.5H0z" fill="#000" opacity=".09"/><path d="M1.500 1.500H3V3H1.500z" fill="#fff" opacity=".12"/></pattern>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="skin" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs></svg>
 <section id="game" hidden>
-  <div id="stage"></div>
+  <div id="stage"><div id="back"></div><div id="light"></div><div id="who"></div><button id="zoom"></button></div>
   <div id="ask" aria-live="polite"></div>
   <div id="tabs"></div>
   <div id="opts"></div>
-  <div id="act"><button id="rand"></button><button class="main" id="done"></button></div>
+  <div id="act"><button id="clear"></button><button id="rand"></button><button class="main" id="done"></button></div>
 </section>
 <dialog id="dlg"></dialog>
 <script>
@@ -82,7 +101,7 @@ if(store.get('hss-lang')==='1')L=1;
 
 const T={
  title:['Dress her for the day','Gayakan dia untuk hari ini'],
- intro:['Five clients visit your studio. Read what each one needs, match her hijab, outfit, shoes and bag, then see what the style advisor says.','Lima pelanggan datang ke studio anda. Baca keperluan mereka, padankan tudung, baju, kasut dan beg, kemudian lihat komen penasihat gaya.'],
+ intro:['Five clients visit your studio. Read what each one needs, dress her piece by piece from the start, then see what the style advisor says.','Lima pelanggan datang ke studio anda. Baca keperluan mereka, gayakan dia satu persatu dari mula, kemudian lihat komen penasihat gaya.'],
  play:['Start game','Mula main'],free:['Free style','Gaya bebas'],best:['Your best score: ','Markah terbaik anda: '],home:['Home','Utama'],
  rand:['Surprise me','Rawak'],done:['Show my look','Tunjuk gaya'],check:['Ask the advisor','Tanya penasihat'],
  client:['Client','Pelanggan'],freeT:['Free style','Gaya bebas'],freeS:['Mix anything you like, then ask the advisor about your colours.','Padankan apa sahaja, kemudian tanya penasihat tentang warna anda.'],
@@ -95,64 +114,143 @@ const t=k=>T[k][L];
 const COL={black:[['Black','Hitam'],'#26222b',null],white:[['White','Putih'],'#fbf8f3',null],cream:[['Cream','Krim'],'#f0dfc0',null],taupe:[['Taupe','Coklat lembut'],'#a98570',null],
  pink:[['Dusty pink','Merah jambu lembut'],'#dd93a4',345],maroon:[['Maroon','Merah manggis'],'#861f3a',342],mustard:[['Mustard','Kuning mustard'],'#dca22c',42],sage:[['Sage green','Hijau sage'],'#9db48c',95],
  emerald:[['Emerald','Hijau zamrud'],'#0f7a5c',160],blue:[['Baby blue','Biru muda'],'#9cc7e4',205],navy:[['Navy','Biru gelap'],'#24386b',222],lilac:[['Lilac','Ungu lembut'],'#b9a2d8',265]};
+const PAT={plain:['Plain','Kosong'],floral:['Floral','Bunga'],stripe:['Stripes','Jalur'],songket:['Songket','Songket']};
 const PARTS={
+ dress:{n:['Dress','Dress'],o:{abaya:['Abaya','Abaya'],kaftan:['Kaftan','Kaftan'],maxi:['Maxi dress','Dress labuh']}},
+ top:{n:['Top','Atasan'],o:{kurung:['Baju kurung top','Baju kurung'],blouse:['Blouse','Blaus'],tunic:['Tunic','Tunik'],knit:['Knit sweater','Baju kait'],sport:['Sport top','Baju sukan']}},
+ bottom:{n:['Bottom','Bawahan'],o:{skirt:['Long skirt','Kain'],pleated:['Pleated skirt','Skirt lipat'],wide:['Wide pants','Seluar lebar'],jeans:['Jeans','Jean'],track:['Track pants','Seluar trek']}},
+ layer:{n:['Layer','Lapisan luar'],o:{cardigan:['Long cardigan','Kardigan panjang'],blazer:['Blazer','Blazer'],denim:['Denim jacket','Jaket denim']}},
  hijab:{n:['Hijab','Tudung'],o:{bawal:['Square (bawal)','Bawal'],shawl:['Shawl','Selendang'],instant:['Instant','Sarung segera'],labuh:['Long','Labuh']}},
- outfit:{n:['Outfit','Baju'],o:{kurung:['Baju kurung','Baju kurung'],abaya:['Abaya','Abaya'],kaftan:['Kaftan','Kaftan'],blouse:['Blouse and wide pants','Blaus dan seluar lebar'],cardigan:['Dress and long cardigan','Dress dan kardigan panjang'],sport:['Sport set','Set sukan']}},
- pattern:{n:['Pattern','Corak'],o:{plain:['Plain','Kosong'],floral:['Floral','Bunga'],stripe:['Stripes','Jalur']}},
  shoes:{n:['Shoes','Kasut'],o:{heels:['Heels','Tumit tinggi'],flats:['Flats','Kasut rata'],sneakers:['Sneakers','Kasut sukan'],sandals:['Sandals','Sandal']}},
  bag:{n:['Bag','Beg'],o:{clutch:['Clutch','Klac'],sling:['Sling bag','Beg silang'],tote:['Tote bag','Beg tote'],backpack:['Backpack','Beg galas']}}};
 const SKIN=['#f6d3b6','#e3ad84','#c0835a','#80502f'];
 
-// Each list: accepted choices. The first in outfit is the best one, others get part marks.
+// Each list holds the choices this client accepts.
 const CL=[
-{n:'Aina',s:1,bg:'#8fc7a8',sc:'raya',say:['It is Hari Raya and we are visiting family. I want a traditional look with a rich, festive colour.','Hari Raya, kami nak beraya rumah saudara. Saya mahu gaya tradisional dengan warna meriah.'],outfit:['kurung','kaftan'],hijab:['bawal','shawl'],pattern:['floral','plain'],shoes:['heels','flats'],bag:['clutch','sling'],col:['emerald','maroon','mustard','navy'],why:['Baju kurung is the classic Raya choice.','Baju kurung ialah pilihan klasik Raya.']},
-{n:'Sofia',s:0,bg:'#a9c4e6',sc:'office',say:['I have a job interview this morning! I must look neat and serious. No busy patterns, please.','Saya ada temuduga pagi ini! Saya mesti nampak kemas dan serius. Jangan corak sarat.'],outfit:['blouse','kurung'],hijab:['bawal','instant'],pattern:['plain'],shoes:['heels','flats'],bag:['tote'],col:['navy','black','taupe','blue'],why:['A blouse with wide pants looks sharp for an interview.','Blaus dengan seluar lebar nampak kemas untuk temuduga.']},
-{n:'Mei Hana',s:0,bg:'#f3c78f',sc:'cafe',say:['Coffee with my best friends. I want something relaxed and soft, with sweet pastel colours.','Minum kopi dengan kawan baik. Saya mahu gaya santai dan lembut, warna pastel manis.'],outfit:['cardigan','blouse'],hijab:['shawl','instant'],pattern:['plain','stripe'],shoes:['sneakers','flats'],bag:['sling','tote'],col:['pink','lilac','blue','sage'],why:['A long cardigan is easy and pretty for a café day.','Kardigan panjang selesa dan cantik untuk ke kafe.']},
-{n:'Zara',s:2,bg:'#cdb5e4',sc:'wedding',say:["My cousin's wedding is tonight! I want to look elegant and flowing, but not in white. That is for the bride.",'Malam ini majlis kahwin sepupu saya! Saya mahu nampak anggun, tapi bukan putih. Itu untuk pengantin.'],outfit:['kaftan','kurung'],hijab:['shawl'],pattern:['plain','floral'],shoes:['heels'],bag:['clutch'],col:['maroon','emerald','lilac','pink','navy'],why:['A flowing kaftan is made for a wedding night.','Kaftan yang beralun memang sesuai untuk majlis kahwin.']},
-{n:'Liyana',s:2,bg:'#a7d6ec',sc:'hill',say:['We are hiking up a hill at sunrise. I need to move easily, and I need free hands.','Kami nak mendaki bukit waktu matahari terbit. Saya perlu mudah bergerak dan tangan bebas.'],outfit:['sport'],hijab:['instant'],pattern:['plain','stripe'],shoes:['sneakers'],bag:['backpack'],col:['blue','navy','sage','black'],why:['Only the sport set lets her climb comfortably.','Hanya set sukan selesa untuk mendaki.']},
-{n:'Nadia',s:1,bg:'#8fd8d6',sc:'beach',say:['A windy walk on the beach. It is hot, so give me light colours and shoes for the sand.','Berjalan di pantai yang berangin. Cuaca panas, jadi beri warna cerah dan kasut untuk pasir.'],outfit:['kaftan','cardigan'],hijab:['instant','shawl'],pattern:['floral','stripe'],shoes:['sandals'],bag:['tote','sling'],col:['white','cream','blue','mustard','pink'],why:['A loose kaftan keeps her cool in the heat.','Kaftan longgar menyejukkan badan waktu panas.']},
-{n:'Farah',s:3,bg:'#e6b59a',sc:'library',say:['First day at university! I walk a lot and carry many books. Casual, but still tidy.','Hari pertama di universiti! Saya banyak berjalan dan bawa banyak buku. Santai tapi kemas.'],outfit:['blouse','cardigan','kurung'],hijab:['bawal','instant','shawl'],pattern:['stripe','plain'],shoes:['sneakers','flats'],bag:['backpack','tote'],col:['mustard','sage','navy','cream','taupe'],why:['A blouse and wide pants are easy for a long campus day.','Blaus dan seluar lebar selesa untuk hari yang panjang di kampus.']},
-{n:'Maryam',s:3,bg:'#b9b0dd',sc:'mosque',say:['I am going to a religious class at the mosque. I like full, simple and calm clothes.','Saya nak ke kelas agama di masjid. Saya suka pakaian labuh, ringkas dan tenang.'],outfit:['abaya','kurung'],hijab:['labuh'],pattern:['plain'],shoes:['flats','sandals'],bag:['tote','sling'],col:['black','taupe','cream','navy','sage'],why:['An abaya is full, simple and calm, just as she asked.','Abaya labuh, ringkas dan tenang, seperti yang diminta.']}];
+{n:'Aina',s:1,bg:'#8fc7a8',sc:'raya',say:['It is Hari Raya and we are visiting family. I want a traditional look with a rich, festive colour.','Hari Raya, kami nak beraya rumah saudara. Saya mahu gaya tradisional dengan warna meriah.'],dress:['kaftan'],top:['kurung'],bottom:['skirt'],layer:['none'],hijab:['bawal','shawl'],pattern:['floral','songket','plain'],shoes:['heels','flats'],bag:['clutch','sling'],col:['emerald','maroon','mustard','navy'],why:['Baju kurung is the classic Raya choice.','Baju kurung ialah pilihan klasik Raya.']},
+{n:'Sofia',s:0,bg:'#a9c4e6',sc:'office',say:['I have a job interview this morning! I must look neat and serious. No busy patterns, please.','Saya ada temuduga pagi ini! Saya mesti nampak kemas dan serius. Jangan corak sarat.'],dress:[],top:['blouse'],bottom:['wide','skirt'],layer:['blazer'],hijab:['bawal','instant'],pattern:['plain'],shoes:['heels','flats'],bag:['tote'],col:['navy','black','taupe','blue'],why:['A blouse, smart bottoms and a blazer look sharp for an interview.','Blaus, bawahan kemas dan blazer sesuai untuk temuduga.']},
+{n:'Mei Hana',s:0,bg:'#f3c78f',sc:'cafe',say:['Coffee with my best friends. I want something relaxed and soft, with sweet pastel colours.','Minum kopi dengan kawan baik. Saya mahu gaya santai dan lembut, warna pastel manis.'],dress:['maxi'],top:['knit','blouse'],bottom:['pleated','jeans','wide'],layer:['cardigan','denim','none'],hijab:['shawl','instant'],pattern:['plain','stripe'],shoes:['sneakers','flats'],bag:['sling','tote'],col:['pink','lilac','blue','sage'],why:['A knit top or an easy dress is right for a café day.','Baju kait atau dress yang selesa sesuai untuk ke kafe.']},
+{n:'Zara',s:2,bg:'#cdb5e4',sc:'wedding',say:["My cousin's wedding is tonight! I want to look elegant and flowing, but not in white. That is for the bride.",'Malam ini majlis kahwin sepupu saya! Saya mahu nampak anggun, tapi bukan putih. Itu untuk pengantin.'],dress:['kaftan','maxi'],top:[],bottom:[],layer:['none'],hijab:['shawl'],pattern:['songket','plain','floral'],shoes:['heels'],bag:['clutch'],col:['maroon','emerald','lilac','pink','navy'],why:['A flowing kaftan is made for a wedding night.','Kaftan yang beralun memang sesuai untuk majlis kahwin.']},
+{n:'Liyana',s:2,bg:'#a7d6ec',sc:'hill',say:['We are hiking up a hill at sunrise. I need to move easily, and I need free hands.','Kami nak mendaki bukit waktu matahari terbit. Saya perlu mudah bergerak dan tangan bebas.'],dress:[],top:['sport'],bottom:['track'],layer:['none'],hijab:['instant'],pattern:['plain','stripe'],shoes:['sneakers'],bag:['backpack'],col:['blue','navy','sage','black'],why:['A sport top and track pants let her climb comfortably.','Baju sukan dan seluar trek selesa untuk mendaki.']},
+{n:'Nadia',s:1,bg:'#8fd8d6',sc:'beach',say:['A windy walk on the beach. It is hot, so give me light colours and shoes for the sand.','Berjalan di pantai yang berangin. Cuaca panas, jadi beri warna cerah dan kasut untuk pasir.'],dress:['kaftan','maxi'],top:['tunic','blouse'],bottom:['wide','pleated'],layer:['none','cardigan'],hijab:['instant','shawl'],pattern:['floral','stripe'],shoes:['sandals'],bag:['tote','sling'],col:['white','cream','blue','mustard','pink'],why:['A loose kaftan keeps her cool in the heat.','Kaftan longgar menyejukkan badan waktu panas.']},
+{n:'Farah',s:3,bg:'#e6b59a',sc:'library',say:['First day at university! I walk a lot and carry many books. Casual, but still tidy.','Hari pertama di universiti! Saya banyak berjalan dan bawa banyak buku. Santai tapi kemas.'],dress:[],top:['tunic','blouse','knit'],bottom:['jeans','wide','pleated'],layer:['denim','cardigan','none'],hijab:['bawal','instant','shawl'],pattern:['stripe','plain'],shoes:['sneakers','flats'],bag:['backpack','tote'],col:['mustard','sage','navy','cream','taupe'],why:['A tunic with jeans is easy for a long campus day.','Tunik dengan jean selesa untuk hari yang panjang di kampus.']},
+{n:'Maryam',s:3,bg:'#b9b0dd',sc:'mosque',say:['I am going to a religious class at the mosque. I like full, simple and calm clothes.','Saya nak ke kelas agama di masjid. Saya suka pakaian labuh, ringkas dan tenang.'],dress:['abaya'],top:[],bottom:[],layer:['none'],hijab:['labuh'],pattern:['plain'],shoes:['flats','sandals'],bag:['tote','sling'],col:['black','taupe','cream','navy','sage'],why:['An abaya is full, simple and calm, just as she asked.','Abaya labuh, ringkas dan tenang, seperti yang diminta.']}];
 
-// ---------- drawing ----------
+// ---------- drawing the model ----------
+// Every piece is drawn in a 360 x 750 space. The model is about 7.5 heads tall.
 const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
 let uid=0;
-const mir=s=>s+`<g transform="translate(300) scale(-1,1)">${s}</g>`;
-function figure(k){
- const id='p'+(++uid),o=COL[k.outfitC][1],h=COL[k.hijabC][1],b=COL[k.bagC][1],sk=SKIN[k.skin],od=shade(o,.82),hd=shade(h,.8),bd=shade(b,.72),
- light=['white','cream','mustard','blue','sage','pink'].includes(k.outfitC),pc=light?shade(o,.68):shade(o,1.55),
- pat=k.pattern==='plain'?'':`<pattern id="${id}" width="${k.pattern==='floral'?34:14}" height="34" patternUnits="userSpaceOnUse">${k.pattern==='floral'?`<g fill="${pc}"><circle cx="9" cy="5" r="4"/><circle cx="4" cy="10" r="4"/><circle cx="14" cy="10" r="4"/><circle cx="6" cy="15" r="4"/><circle cx="12" cy="15" r="4"/><circle cx="26" cy="27" r="3"/></g><circle cx="9" cy="10" r="2.5" fill="#ffc233"/><path d="M22 20q6-7 9 0q-5 4-9 0" fill="${pc}"/>`:`<path d="M4 0V34" stroke="${pc}" stroke-width="3"/>`}</pattern>`,
- P=(d,f)=>`<path d="${d}" fill="${f}"/>`+(pat&&f===o?`<path d="${d}" fill="url(#${id})"/>`:''),
- S=(d,c='#0002',w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
- arm=P('M114 158Q92 166 86 226L74 312L100 318L118 236Z',o)+S('M75 306L100 312'),wide=P('M114 158Q90 168 82 226L60 314L102 324L118 236Z',o)+S('M62 306L103 316','#ffc233',4),
- hand=mir(`<path d="M76 308h22v14q-2 14-11 14t-11-14z" fill="${sk}"/>`);
- const body={
- kurung:P('M98 380H202L212 516H88Z',od)+S('M122 400L116 514M150 400V514M178 400L184 514')+mir(arm)+P('M112 157Q150 146 188 157L200 250L212 402H88L100 250Z',o)+S('M89 394H211','#0003',3)+S('M108 250Q104 320 104 390M192 250Q196 320 196 390'),
- abaya:mir(wide)+P('M112 157Q150 146 188 157L198 260L228 518H72L102 260Z',o)+S('M150 170V516','#ffc233',4)+S('M112 290L98 514M188 290L202 514'),
- kaftan:P('M110 156Q150 146 190 156Q226 220 240 316L202 336L216 518H84L98 336L60 316Q74 220 110 156Z',o)+S('M98 336Q112 280 118 236M202 336Q188 280 182 236M128 300L112 514M172 300L188 514')+`<path d="M108 262Q150 276 192 262L193 274Q150 289 107 274Z" fill="#ffc233"/><circle cx="150" cy="276" r="8" fill="#fff" stroke="#d6930a" stroke-width="3"/>`,
- blouse:P('M106 290H194L212 516H157L150 350L143 516H88Z',shade(o,.55))+S('M122 320L114 512M178 320L186 512','#0003')+mir(arm)+P('M112 157Q150 146 188 157L197 250L204 314Q150 328 96 314L103 250Z',o)+S('M150 170V318')+[210,238,266,294].map(y=>`<circle cx="156" cy="${y}" r="2.6" fill="#fff" stroke="#0004"/>`).join(''),
- cardigan:P('M112 157Q150 146 188 157L200 516H100Z',k.outfitC==='white'||k.outfitC==='cream'?'#c9a991':'#fdf4e6')+S('M136 270L130 512M164 270L170 512','#0001')+mir(arm+P('M112 157L136 152L130 300L126 470H84L100 250Z',o)+S('M136 156L130 300L126 468','#0003',3)+S('M92 340H120','#0003')),
- sport:P('M108 320H192L190 500H158L150 360L142 500H110Z',shade(o,.6))+mir(S('M114 330L117 498','#fff',4))+mir(arm+S('M106 170Q92 196 88 232L79 306','#fff',5))+P('M112 157Q150 146 188 157L198 250L204 352Q150 364 96 352L102 250Z',o)+S('M150 170V250','#fff',3)+S('M98 338Q150 350 202 338','#0003')}[k.outfit];
- const foot={heels:`<path d="M112 510h22l4 20q-2 8-12 8h-8l-2-12-2 14h-5z" fill="${b}"/>`,flats:`<path d="M111 512h24l5 20q0 8-14 8t-16-8z" fill="${b}"/><path d="M117 512h14l1 9q-8 5-16 0z" fill="${sk}"/>`,
- sneakers:`<path d="M110 508h26l6 20v8h-36v-8z" fill="${b}"/><path d="M105 533h38v8h-38z" fill="#fff"/><path d="M116 516l14 3M115 523l16 3" stroke="#fff" stroke-width="3"/>`,sandals:`<path d="M112 508h22l5 25q-14 9-30 0z" fill="${sk}"/><path d="M107 533h34v7h-34z" fill="${bd}"/><path d="M110 531L124 516L139 531" fill="none" stroke="${b}" stroke-width="6"/>`}[k.shoes];
- const bagBack=k.bag==='backpack'?`<rect x="84" y="164" width="132" height="150" rx="34" fill="${b}"/><path d="M90 250h120" stroke="${bd}" stroke-width="5"/>`:'';
- const bag={backpack:mir(`<path d="M118 160Q108 210 104 268" fill="none" stroke="${b}" stroke-width="11" stroke-linecap="round"/>`),
- clutch:`<rect x="186" y="316" width="66" height="40" rx="7" fill="${b}"/><path d="M186 322L219 341L252 322" fill="none" stroke="${bd}" stroke-width="3"/><circle cx="219" cy="341" r="5" fill="#ffc233"/>`,
- sling:`<path d="M112 164Q166 240 200 306" fill="none" stroke="${bd}" stroke-width="5"/><rect x="172" y="300" width="60" height="48" rx="12" fill="${b}"/><path d="M172 312q0 16 30 16t30-16" fill="none" stroke="${bd}" stroke-width="3"/><circle cx="202" cy="328" r="4" fill="#ffc233"/>`,
- tote:`<path d="M198 366Q200 318 214 318T232 366" fill="none" stroke="${bd}" stroke-width="6"/><path d="M178 360h74l-6 84h-62z" fill="${b}"/><path d="M181 378h68" stroke="${bd}" stroke-width="3"/>`}[k.bag];
- const H='M150 42C104 42 98 88 104 128',E='C202 88 196 42 150 42Z';
- const hij={bawal:`<path d="${H}C102 148 82 160 78 190L150 268L222 190C218 160 198 148 196 128${E}" fill="${h}"/>`+S('M128 146Q104 176 92 200M172 146Q196 176 208 200M138 150Q136 200 148 254',hd,3),
- shawl:`<path d="M170 170L212 176L222 330L184 336Z" fill="${hd}"/><path d="${H}C100 146 84 158 84 182Q104 226 156 222T216 182C216 158 200 146 196 128${E}" fill="${h}"/>`+S('M104 140Q150 184 198 150M94 166Q146 212 210 172M92 188Q140 224 206 190',hd,3)+S('M196 196L202 330',h,3),
- instant:`<path d="${H}C104 146 86 154 82 186Q84 232 150 234T218 186C214 154 196 146 196 128${E}" fill="${h}"/>`+S('M112 152Q120 168 150 170T188 152M88 206Q112 226 150 226T212 206',hd,3),
- labuh:`<path d="${H}C102 148 74 160 64 214L56 300Q150 356 244 300L236 214C226 160 198 148 196 128${E}" fill="${h}"/>`+S('M118 150Q96 210 88 300M182 150Q204 210 212 300M136 156Q128 230 130 318M164 156Q172 230 170 318',hd,3)}[k.hijab];
- const face=`<ellipse cx="150" cy="99" rx="35" ry="42" fill="${hd}"/><ellipse cx="150" cy="101" rx="31" ry="38" fill="${sk}"/>
- <path d="M129 86q8-6 15-1M156 85q7-5 15 1" fill="none" stroke="#3a2018" stroke-width="3" stroke-linecap="round"/>
- <g fill="#2c1611"><ellipse cx="137" cy="99" rx="4.2" ry="5.4"/><ellipse cx="163" cy="99" rx="4.2" ry="5.4"/></g><g fill="#fff"><circle cx="138.6" cy="97" r="1.6"/><circle cx="164.6" cy="97" r="1.6"/></g>
- <path d="M129 97q7-8 14-1M157 96q7-7 14 1" fill="none" stroke="#2c1611" stroke-width="2.4" stroke-linecap="round"/>
- <g fill="#e0496a" opacity=".32"><circle cx="129" cy="112" r="6"/><circle cx="171" cy="112" r="6"/></g>
- <path d="M148 110q2 2 4 0" fill="none" stroke="#0004" stroke-width="2" stroke-linecap="round"/><path d="M140 119q10 11 20 0q-10 3-20 0z" fill="#b8264a"/>`;
- return `<g>${pat?`<defs>${pat}</defs>`:''}<ellipse cx="150" cy="540" rx="92" ry="9" fill="#0002"/>${bagBack}${mir(foot)}${hand}${body}${bag}${hij}${face}</g>`;
-}
+const mir=s=>`<g transform="translate(360) scale(-1,1)">${s}</g>`;
+const line=(d,c='#0005',w=1.2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const isLight=c=>[1,3,5].reduce((a,i)=>a+parseInt(c.slice(i,i+2),16),0)>470;
+function print(id,p,c){
+ const m=isLight(c)?shade(c,.62):shade(c,1.75),m2=isLight(c)?shade(c,.8):shade(c,1.35);
+ if(p==='stripe')return `<pattern id="${id}" width="13" height="20" patternUnits="userSpaceOnUse"><path d="M3 0V20" stroke="${m}" stroke-width="2.2"/><path d="M8 0V20" stroke="${m2}" stroke-width=".8"/></pattern>`;
+ if(p==='songket')return `<pattern id="${id}" width="26" height="26" patternUnits="userSpaceOnUse"><g fill="none" stroke="#d9a93c" stroke-width="1.3"><path d="M13 3L23 13L13 23L3 13Z"/><path d="M13 8L18 13L13 18L8 13Z" fill="#f0cd6c"/><path d="M0 0l4 4M26 0l-4 4M0 26l4-4M26 26l-4-4"/></g></pattern>`;
+ const fl=(x,y,r)=>[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-r}" rx="${r*.62}" ry="${r*.95}" transform="rotate(${a} ${x} ${y})" fill="${m}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="#efc04f"/>`;
+ return `<pattern id="${id}" width="46" height="50" patternUnits="userSpaceOnUse"><path d="M13 14Q26 22 33 38M13 14Q8 28 14 42" fill="none" stroke="${m2}" stroke-width="1.3"/><path d="M22 20q8-6 10 2q-7 4-10-2M9 30q-8 0-7 8q8 0 7-8M24 32q-1 8-9 7q1-8 9-7" fill="${m2}"/>${fl(13,13,5.4)}${fl(34,38,4.2)}</pattern>`}
+// cloth: shape, colour, print, folds (shadow lines), options
+function cloth(d,c,p,f,o={}){
+ const i='g'+(++uid),sh=shade(c,isLight(c)?.58:.42),hi=isLight(c)?.55:o.satin?.42:.24;
+ return `${p&&p!=='plain'?`<defs>${print(i+'p',p,c)}</defs>`:''}<clipPath id="${i}"><path d="${d}"/></clipPath><path d="${d}" fill="${c}"/>${p&&p!=='plain'?`<path d="${d}" fill="url(#${i}p)"/>`:''}<g clip-path="url(#${i})">${f?`<g ${o.lite?'':'filter="url(#soft)"'}>${line(f,sh,o.w||8,`opacity="${o.lite?.35:.62}"`)}${line(f,'#fff',(o.w||8)*.6,`opacity="${o.lite?hi*.5:hi}" transform="translate(${o.dx||7} 1)"`)}</g>${line(f,sh,1,'opacity=".45"')}`:''}<path d="${d}" fill="url(#vol)"/>${o.lite?'':`<path d="${d}" fill="url(#weave)" opacity=".16"/>`}</g>${o.in?`<g clip-path="url(#${i})">${o.in}</g>`:''}${line(d,sh,1,'opacity=".7"')}`}
+
+const SL={slim:'M137 167C118 171 112 190 108 232C103 276 100 312 98 350Q110 357 121 354C126 315 134 276 140 232Z',
+ loose:'M137 167C115 171 107 195 101 236C94 282 88 316 84 347Q104 361 125 354C130 316 137 278 142 236Z',
+ bell:'M137 167C112 172 102 200 94 240C82 290 70 326 60 352Q92 374 128 358C132 318 138 280 143 236Z'};
+const SLF={slim:'M128 190Q120 235 124 262M106 262Q118 268 130 262M104 290Q114 298 126 288M102 322Q112 330 122 322',loose:'M130 190Q116 250 112 340M118 200Q104 262 98 344M104 262Q120 272 136 262',bell:'M130 190Q114 260 104 362M120 200Q98 270 84 358M134 230Q122 300 120 360'};
+const TOPD=(w,y,b)=>`M134 167Q180 151 226 167C232 195 227 232 ${180+w} 285C${182+w} ${(285+y)/2} ${176+b} ${y-40} ${180+b} ${y}Q180 ${y+13} ${180-b} ${y}C${184-b} ${y-40} ${178-w} ${(285+y)/2} ${180-w} 285C133 232 128 195 134 167Z`;
+const both=(s,f,c,p,o)=>{if(o.slim)s='slim';const a=cloth(SL[s],c,p,SLF[s],o);return a+mir(a)};
+const LEG={wide:'M139 288H221C236 330 241 400 245 500L254 700Q222 708 189 700L182 432H178L171 700Q138 708 106 700L115 500C119 400 124 330 139 288Z',
+ slim:'M139 288H221C236 330 236 400 231 505L226 696Q210 702 193 696L184 436H176L167 696Q150 702 134 696L129 505C124 400 124 330 139 288Z'};
+const button=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fdfaf5" stroke="#0006" stroke-width=".7"/>`;
+const dots=(d,w=5)=>line(d,'url(#gold)',w)+line(d,'#fff8dc',1.6,'stroke-dasharray="0 6"')+line(d,'#8a6212',w+1.6,'opacity=".25"');
+
+const DRAW={
+ dress:{
+ abaya:(c,p,o)=>both('bell',0,c,p,o)+(o.slim?'':dots('M61 351Q92 372 127 357',4)+mir(dots('M61 351Q92 372 127 357',4)))+cloth('M134 167Q180 151 226 167C232 195 228 232 226 284C236 400 258 560 272 700Q180 718 88 700C102 560 124 400 134 284C132 232 128 195 134 167Z',c,p,'M146 300Q126 500 112 702M160 330Q148 520 144 706M206 320Q222 520 226 706M220 300Q240 500 252 702M150 190Q142 230 146 270M212 190Q220 230 215 270',{...o,w:10})+dots('M180 158V709',5)+line('M174 160V708M186 160V708','#d9a93c',1),
+ kaftan:(c,p,o)=>cloth('M134 167Q180 151 226 167C264 212 294 292 308 374Q280 390 250 381C246 480 256 600 262 700Q180 716 98 700C104 600 114 480 110 381Q80 390 52 374C66 292 96 212 134 167Z',c,p,'M132 190Q90 280 78 378M142 210Q112 290 102 382M228 190Q270 280 282 378M218 210Q248 290 258 382M150 300Q128 470 122 704M164 304Q156 500 156 708M198 304Q206 500 204 708M212 300Q232 470 238 704M156 200Q150 240 158 274M206 200Q210 240 202 274',{...o,w:9,satin:1})+dots('M53 373Q80 388 109 380',5)+mir(dots('M53 373Q80 388 109 380',5))+dots('M162 162L180 214L198 162',5)+`<path d="M122 276Q180 292 238 276L240 294Q180 311 120 294Z" fill="url(#gold)" stroke="#8a6212" stroke-width=".8"/>`+[140,153,207,220].map(x=>`<circle cx="${x}" cy="${288+(1-Math.abs(x-180)/60)*5}" r="3" fill="#fffbe9" stroke="#8a6212" stroke-width=".6"/>`).join('')+`<circle cx="180" cy="294" r="10" fill="#b0174b" stroke="url(#gold)" stroke-width="3.5"/><path d="M175 290l4-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+ maxi:(c,p,o)=>both('loose',0,c,p,o)+cloth('M141 282H219C238 330 262 540 276 700Q180 720 84 700C98 540 122 330 141 282Z',c,p,'M150 292Q126 400 118 440M164 292Q152 380 150 446M180 292V448M196 292Q208 380 210 446M210 292Q234 400 242 440M112 462Q104 530 100 566M140 468Q132 530 130 574M168 470V576M196 470Q198 530 198 576M224 468Q232 530 234 572M246 462Q256 530 260 566M100 590Q94 650 92 702M128 596Q122 650 120 708M158 598Q154 660 154 712M190 598Q192 660 192 712M220 596Q228 650 230 708M250 590Q264 650 266 702',{...o,w:7})+line('M118 449Q180 464 242 449M98 580Q180 598 262 580',shade(c,.5),2.4,'opacity=".7"')+line('M118 453Q180 468 242 453M98 584Q180 602 262 584','#fff',1.4,'opacity=".4"')+cloth('M134 167Q180 151 226 167C232 195 227 232 220 285Q180 294 140 285C133 232 128 195 134 167Z',c,p,'M150 190Q144 232 152 270M210 190Q216 232 208 270M170 280Q172 250 166 230M192 280Q190 250 196 230',o)+cloth('M140 278Q180 288 220 278L221 292Q180 302 139 292Z',shade(c,.8),0,'',o)},
+ top:{
+ kurung:(c,p,o)=>both('loose',0,c,p,o)+cloth(TOPD(45,505,62),c,p,'M152 210Q142 330 134 502M166 240Q158 380 156 510M208 210Q218 330 226 502M194 240Q202 380 204 510M142 232Q150 244 160 240M218 232Q210 244 200 240',{...o,w:9})+line('M119 497Q180 511 241 497',shade(c,.5),1.4,'stroke-dasharray="3 2.4"')+`<path d="M180 156V196" stroke="${shade(c,.45)}" stroke-width="1.4"/>`+dots('M165 159Q180 178 195 159',3),
+ blouse:(c,p,o)=>both('loose',0,c,p,o)+(o.slim?'':cloth('M86 336Q104 350 126 343L125 357Q104 364 84 350Z',shade(c,.93),0,'',o)+mir(cloth('M86 336Q104 350 126 343L125 357Q104 364 84 350Z',shade(c,.93),0,'',o)))+cloth(TOPD(43,388,54),c,p,'M154 200Q144 290 138 386M168 260Q160 330 160 394M206 200Q216 290 222 386M194 260Q200 330 200 394M140 236Q152 250 164 244M220 236Q208 250 196 244',{...o,satin:1})+line('M174 160V398M186 160V398',shade(c,.55),1)+[205,238,271,304,337,370].map(y=>button(180,y)).join(''),
+ tunic:(c,p,o)=>both('slim',0,c,p,o)+cloth(TOPD(43,452,58),c,p,'M152 200Q142 330 134 448M168 280Q160 370 158 458M208 200Q218 330 226 448M194 280Q200 370 202 458',o)+line('M174 160V330M186 160V330M174 330H186',shade(c,.5),1)+[205,240,275,310].map(y=>button(180,y)).join('')+line('M194 232h22v24q-11 8-22 0z',shade(c,.5),1.3)+line('M194 238h22',shade(c,.5),1,'stroke-dasharray="2 2"')+line('M124 446Q180 464 236 446',shade(c,.5),1,'stroke-dasharray="3 2.4"'),
+ knit:(c,p,o)=>both('loose',0,c,p,o)+cloth(TOPD(45,376,50),c,p,'M150 200Q142 270 144 350M210 200Q218 270 216 350M138 330Q150 342 164 338M222 330Q210 342 196 338M136 300Q150 312 160 306',{...o,in:Array.from({length:11},(_,i)=>line(`M${134+i*9.2} 160V356`,shade(c,.6),1.4,'opacity=".4" stroke-dasharray="3 3"')).join('')})+cloth('M131 354Q180 368 229 354L230 376Q180 389 130 376Z',shade(c,.92),0,'',{...o,in:Array.from({length:20},(_,i)=>line(`M${132+i*5} 352V390`,shade(c,.55),1.2,'opacity=".6"')).join('')}),
+ sport:(c,p,o)=>both('slim',0,c,p,o)+line('M124 178Q106 214 101 348','#fff',4)+mir(line('M124 178Q106 214 101 348','#fff',4))+cloth(TOPD(44,412,54),c,p,'M150 220Q142 310 136 408M210 220Q218 310 224 408M140 300Q154 314 168 306M220 330Q206 342 194 334',o)+line('M180 160V270','#eee',2.4,'stroke-dasharray="2 1.4"')+`<path d="M177 268h6v13h-6z" fill="#ddd" stroke="#0005" stroke-width=".7"/>`+line('M134 172Q150 214 180 226Q210 214 226 172','#fff',2.6,'opacity=".9"')},
+ bottom:{
+ skirt:(c,p,o)=>cloth('M139 288H221C238 330 242 390 243 450L248 700Q180 712 112 700L117 450C118 390 122 330 139 288Z',c,0,'M150 330Q132 500 128 702M166 340Q156 520 154 706M196 340Q206 520 206 706M210 330Q230 500 232 702',{...o,w:9})+line('M180 380V709',shade(c,.45),1.4,'opacity=".7"'),
+ pleated:(c,p,o)=>cloth('M140 288H220C244 360 262 540 270 698Q180 716 90 698C98 540 116 360 140 288Z',c,0,Array.from({length:10},(_,i)=>`M${144+i*8} 292Q${128+i*11.6} 480 ${99+i*18} 712`).join(''),{...o,w:6,satin:1,dx:5})+cloth('M140 286H220L222 300H138Z',shade(c,.85),0,'',o),
+ wide:(c,p,o)=>cloth(LEG.wide,c,0,'M152 330Q138 500 134 702M164 420Q158 560 156 702M208 330Q222 500 226 702M196 420Q202 560 204 702',{...o,w:9})+line('M180 300V436',shade(c,.45),1.6)+cloth('M139 286H221L223 301H137Z',shade(c,.88),0,'',o),
+ jeans:(c,p,o)=>cloth(LEG.slim,c,0,'M146 400Q160 408 172 402M136 520Q150 530 168 522M138 660Q152 670 166 662M214 400Q200 408 188 402M224 520Q210 530 192 522M222 660Q208 670 194 662M150 340Q140 480 142 690M210 340Q220 480 218 690',o)+`<g ${o.lite?'':'filter="url(#soft)"'} fill="#fff" opacity=".22"><ellipse cx="150" cy="450" rx="10" ry="70"/><ellipse cx="210" cy="450" rx="10" ry="70"/></g>`+line('M180 300V436M130 340Q142 352 156 302M230 340Q218 352 204 302M136 689Q150 694 166 689M194 689Q210 694 224 689','#d99b45',1.1,'stroke-dasharray="3 2"')+cloth('M139 286H221L223 301H137Z',shade(c,.9),0,'',o)+`<circle cx="180" cy="294" r="3.4" fill="url(#gold)"/>`,
+ track:(c,p,o)=>cloth(LEG.slim,c,0,'M146 420Q160 430 174 420M138 540Q152 552 168 542M140 650Q154 662 166 652M214 420Q200 430 186 420M222 540Q208 552 192 542M220 650Q206 662 194 652',o)+line('M133 330Q128 420 134 505L138 690M227 330Q232 420 226 505L222 690','#fff',4)},
+ layer:{
+ cardigan:(c,p,o)=>{const a=cloth(SL.loose,c,0,SLF.loose,o)+cloth('M134 166L158 158C154 230 150 300 152 400L146 566Q126 574 104 566C110 460 126 360 136 285C131 232 128 195 134 166Z',c,0,'M142 200Q140 300 126 560M150 300Q144 440 138 566',{...o,in:line('M157 158C153 230 149 300 151 400L145 566',shade(c,.7),9,'opacity=".55"')})+line('M112 440H140',shade(c,.5),1.4);return a+mir(a)},
+ blazer:(c,p,o)=>{const a=cloth(SL.slim,c,0,SLF.slim,{...o})+[338,345].map(y=>button(104,y)).join('')+cloth('M133 165L160 157L176 292L172 392Q146 402 122 392C126 350 138 320 138 285C131 232 127 195 133 165Z',c,0,'M146 230Q144 320 134 394M160 300Q156 350 156 398',o)+cloth('M146 160L161 156L178 288L152 226L160 214L143 206Z',shade(c,.86),0,'',o)+line('M134 338L160 342',shade(c,.45),3);return a+mir(a)+`<circle cx="176" cy="304" r="4" fill="url(#gold)" stroke="#0004" stroke-width=".6"/>`},
+ denim:(c,p,o)=>{const st='stroke-dasharray="3 2"',a=cloth(SL.slim,c,0,SLF.slim,o)+line('M99 338Q110 345 122 342','#d99b45',1,st)+cloth('M133 165L160 157L166 344Q148 352 130 346C136 325 138 310 138 285C131 232 127 195 133 165Z',c,0,'M146 262Q144 310 142 346M156 240Q154 300 156 348',o)+line('M134 206L162 210M133 209L162 213M160 170L163 344M132 332Q148 339 164 334','#d99b45',1,st)+line('M139 216h18v20l-9 7l-9-7z','#d99b45',1.1,st)+cloth('M144 160L162 155L164 184L150 190Z',shade(c,.86),0,'',o);return a+mir(a)+[222,256,290,324].map(y=>`<circle cx="165" cy="${y}" r="2.6" fill="url(#gold)"/>`).join('')}},
+ hijab:(()=>{const H='M180 31C148 29 136 58 136 94C136 119 142 132 139 147',E='C218 132 224 119 224 94C224 58 212 29 180 31Z';return{
+ inner:(c,p,o)=>cloth('M180 38C152 37 142 62 142 94C142 122 150 136 150 152C148 164 138 166 130 172Q180 200 230 172C222 166 212 164 210 152C210 136 218 122 218 94C218 62 208 37 180 38Z',c,0,'M152 150Q180 168 208 150M146 166Q180 186 214 166',{...o,w:4}),
+ bawal:(c,p,o)=>cloth(H+'C134 163 107 172 102 214C130 264 158 292 182 308C206 290 232 260 258 212C254 172 226 163 221 147'+E,c,p,'M172 144Q134 176 114 224M176 148Q146 196 138 256M180 150Q168 220 166 288M184 148Q214 192 226 248M188 144Q228 176 248 220M182 150Q196 220 194 292M170 38Q143 52 141 92Q141 118 148 136M190 38Q217 52 219 92Q219 118 212 136',{...o,w:7})+line('M103 214C131 263 159 290 182 306C205 288 231 258 257 212',shade(c,.6),1,'opacity=".8" transform="translate(0 -5)" stroke-dasharray="2 1.6"'),
+ shawl:(c,p,o)=>cloth('M206 180L246 184C252 250 254 320 260 392L214 398C216 320 210 250 206 180Z',shade(c,.93),p,'M216 190Q222 300 226 396M232 190Q240 300 246 394',{...o,w:7,satin:1})+line(Array.from({length:12},(_,i)=>`M${215+i*4} ${398-i*.5}v9`).join(''),shade(c,.7),1.4)+cloth(H+'C130 158 104 172 102 202C116 246 158 262 198 252C236 244 258 226 260 198C254 172 230 160 221 147'+E,c,p,'M142 138Q174 176 222 142M130 158Q176 206 236 164M116 176Q170 232 250 182M108 200Q160 252 256 202M122 226Q168 260 230 236M172 36Q142 52 141 92Q141 118 148 138M196 40Q150 44 145 84M192 38Q217 52 219 92Q219 118 212 136',{...o,w:7,satin:1,dx:3}),
+ instant:(c,p,o)=>cloth(H+'C134 162 108 170 102 206C106 250 144 266 180 267C216 266 254 250 258 206C252 170 226 162 221 147'+E,c,p,'M148 140Q180 166 212 140M138 156Q180 188 222 156M126 180Q130 220 140 254M150 184Q152 224 160 260M180 188V264M210 184Q208 224 200 260M234 180Q230 220 220 254M170 38Q143 52 141 92Q141 118 148 136M190 38Q217 52 219 92Q219 118 212 136',{...o,w:6})+line('M104 207C108 246 145 260 180 261C215 260 252 246 256 207',shade(c,.6),1,'stroke-dasharray="2 1.6"'),
+ labuh:(c,p,o)=>cloth(H+'C132 162 100 174 88 236L70 372Q124 414 180 416Q236 414 290 372L272 236C260 174 228 162 221 147'+E,c,p,'M150 146Q180 168 210 146M140 164Q112 240 98 388M156 170Q134 280 130 402M172 174Q164 290 162 412M190 174Q198 290 200 412M206 170Q228 280 232 402M220 164Q250 240 264 388M170 38Q143 52 141 92Q141 118 148 136M190 38Q217 52 219 92Q219 118 212 136',{...o,w:9})}})(),
+ shoes:(()=>{const leather=(d,c)=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#vol)"/>`+line(d,shade(c,.45),.8);return{
+ heels:(c,o)=>`<path d="M160 716l5 20h-5l-5-16z" fill="${shade(c,.5)}"/>`+leather('M136 704C134 716 138 730 148 737Q153 739 157 735C164 727 165 714 163 704L160 712Q150 722 139 712Z',c)+line('M144 727Q148 733 151 732','#fff',2,'opacity=".6"'),
+ flats:(c,o)=>leather('M134 706C131 718 134 731 142 735Q150 738 158 735C166 731 168 718 165 706L161 714Q150 722 138 714Z',c)+`<path d="M150 722l-9-5v9zM150 722l9-5v9z" fill="${shade(c,.75)}" stroke="#0004" stroke-width=".5"/><circle cx="150" cy="721.5" r="2" fill="url(#gold)"/>`,
+ sneakers:(c,o)=>leather('M135 692Q150 698 165 692L169 728Q150 738 131 728Z',c)+`<path d="M129 725Q150 735 171 725V735Q150 745 129 735Z" fill="#fbfbfb" stroke="#0004" stroke-width=".8"/><path d="M136 722Q150 712 164 722Q150 731 136 722Z" fill="#fff" stroke="#0003" stroke-width=".7"/><path d="M143 695L157 695L158 714H142Z" fill="${shade(c,.8)}"/>`+line('M142 700L158 704M142 706L158 710M158 700L142 704M158 706L142 710','#fff',2)+line('M130 731Q150 740 170 731',c,1.2),
+ sandals:(c,o)=>`<path d="M133 729Q150 742 167 729L168 735Q150 747 132 735Z" fill="#a87443" stroke="#0004" stroke-width=".7"/>`+line('M135 722Q142 713 150 712Q158 713 165 722',shade(c,.6),6.4)+line('M135 721Q142 712 150 711Q158 712 165 721',c,5)+line('M138 702Q150 708 162 702M150 706V712',c,4)+`<circle cx="150" cy="712" r="2.6" fill="url(#gold)"/>`}})(),
+ bag:(()=>{const st='stroke-dasharray="3 2.2" opacity=".75"',box=(d,c,o)=>cloth(d,c,0,'',o);return{
+ clutch:(c,o)=>box('M222 372H294Q299 372 299 377V416Q299 422 293 422H223Q217 422 217 416V377Q217 372 222 372Z',c,o)+cloth('M218 374H298L262 402Q258 405 254 402Z',shade(c,.9),0,'',o)+line('M223 377L258 401L293 377M222 417H294',shade(c,1.7),1,st)+`<circle cx="258" cy="403" r="5" fill="url(#gold)" stroke="#8a6212" stroke-width=".7"/>`,
+ sling:(c,o)=>line('M134 172Q190 270 236 352',shade(c,.55),5)+line('M134 172Q190 270 236 352',shade(c,1.3),1,st)+box('M206 350H266Q274 350 274 358V396Q274 408 262 408H210Q198 408 198 396V358Q198 350 206 350Z',c,o)+cloth('M205 349H267Q275 350 274 360C272 380 256 386 236 386C216 386 200 380 198 360Q197 350 205 349Z',shade(c,.9),0,'',o)+line('M202 361C205 377 218 382 236 382C254 382 267 377 270 361',shade(c,1.8),1,st)+`<rect x="230" y="379" width="12" height="13" rx="3" fill="url(#gold)" stroke="#8a6212" stroke-width=".7"/><circle cx="207" cy="351" r="3.4" fill="url(#gold)"/><circle cx="265" cy="351" r="3.4" fill="url(#gold)"/>`,
+ tote:(c,o)=>line('M238 424C236 380 246 366 256 366S278 380 276 424',shade(c,.55),6)+line('M238 424C236 380 246 366 256 366S278 380 276 424',c,3.4)+box('M208 420H306L298 520Q257 528 216 520Z',c,{...o})+line('M212 427H302M219 514Q257 521 295 514',shade(c,1.7),1,st)+line('M232 424V440M282 424V440',shade(c,.6),5)+`<circle cx="232" cy="440" r="3" fill="url(#gold)"/><circle cx="282" cy="440" r="3" fill="url(#gold)"/><rect x="244" y="456" width="26" height="14" rx="3" fill="${shade(c,.75)}" stroke="#0003"/>`,
+ backpack:(c,o)=>{const s=line('M136 170C124 200 124 240 126 292',shade(c,.55),13)+line('M136 170C124 200 124 240 126 292',c,10)+line('M132 172C120 202 120 240 122 292',shade(c,1.7),1,st)+`<rect x="119" y="248" width="14" height="9" rx="2" fill="#333"/>`;return s+mir(s)}}})()};
+const PACK=(c,o)=>cloth('M136 162Q180 146 224 162Q252 176 254 240V320Q252 344 228 344H132Q108 344 106 320V240Q108 176 136 162Z',c,0,'',o)+line('M112 250H248',shade(c,.5),3);
+
+const HAND='M-8-4C-11 12-13 20-11 31L-9 45Q-6 50-4 45L-3 34L-2 49Q1 53 3 49L3 34L5 46Q8 50 10 45L9 30C11 26 12 22 15 30Q18 36 20 31C19 20 12 12 9-4Z';
+function face(k,o){
+ const s=SKIN[k.skin],d=shade(s,.7),dd=shade(s,.5),br=['#4a2f22','#33201a','#1f1310','#140c0a'][k.skin],lip=[['#c9707a','#b5605c','#9a4a44','#7c3834'][k.skin],'#d2486c','#b01c34'][k.lip||0],i='f'+(++uid);
+ const eye=`<path d="M-24 3C-14-14 9-18 25-3C13 13-8 15-24 3Z" fill="${d}" opacity=".35"/><clipPath id="${i}e"><path d="M-22 3C-14-12 8-16 22-2C12 11-8 13-22 3Z"/></clipPath><g clip-path="url(#${i}e)"><path d="M-30-20H30V20H-30z" fill="#f9f4ef"/><circle cx="0" cy="-1.5" r="11" fill="#2a1710"/><circle cx="0" cy="-1.5" r="9.6" fill="url(#iris)"/><circle cx="0" cy="-1.5" r="4.6" fill="#0b0605"/><path d="M-24-3C-14-14 8-18 24-6L24-14H-24Z" fill="#0007"/><circle cx="3.6" cy="-5.6" r="2.9" fill="#fff"/><circle cx="-4" cy="3" r="1.4" fill="#fff9"/></g><circle cx="-20" cy="3" r="1.8" fill="#d98f88"/>
+ <path d="M-23 4C-15-14 8-19 23-5C27-7 30-10 33-14C31-5 27-1 22-1C10-12-9-9-23 4Z" fill="#1a0f0c"/><path d="M-21-8C-9-22 12-25 27-11" fill="none" stroke="${dd}" stroke-width="1.8" opacity=".6"/><path d="M-17 7C-5 14 11 12 22 0" fill="none" stroke="${dd}" stroke-width="1.6" opacity=".6"/>
+ <path d="M-25-29C-12-41 11-46 35-31C15-37-7-33-24-21C-28-22-28-26-25-29Z" fill="${br}" opacity=".85"/>`;
+ return `<g transform="translate(180 90) scale(.36)"><clipPath id="${i}"><path d="M0-108C56-108 84-74 84-22C84 26 74 62 50 92C32 113 16 121 0 121C-16 121-32 113-50 92C-74 62-84 26-84-22C-84-74-56-108 0-108Z"/></clipPath><g clip-path="url(#${i})"><path d="M-100-140H100V130H-100z" fill="${s}"/>
+ <g ${o.lite?'':'filter="url(#skin)"'}><path d="M-100-140H100V-86Q0-116-100-86Z" fill="${d}" opacity=".75"/><path d="M-92-60C-92 40-66 92 0 132H-100Z" fill="${d}" opacity=".7"/><path d="M92-60C92 40 66 92 0 132H100Z" fill="${dd}" opacity=".5"/><ellipse cx="0" cy="-60" rx="38" ry="20" fill="#fff" opacity=".22"/><ellipse cx="-50" cy="30" rx="19" ry="13" fill="#e25368" opacity=".34"/><ellipse cx="50" cy="30" rx="19" ry="13" fill="#e25368" opacity=".34"/><ellipse cx="-46" cy="17" rx="13" ry="6" fill="#fff" opacity=".28"/><ellipse cx="40" cy="17" rx="11" ry="5" fill="#fff" opacity=".2"/><path d="M-12-18C-9 6-13 26-17 44M14-14C12 10 14 28 18 44" stroke="${d}" stroke-width="8" fill="none" opacity=".75"/><path d="M0-22V34" stroke="#fff" stroke-width="7" opacity=".32"/><ellipse cx="0" cy="102" rx="20" ry="4" fill="${d}" opacity=".6"/><ellipse cx="0" cy="110" rx="14" ry="6" fill="#fff" opacity=".18"/><ellipse cx="-42" cy="-14" rx="24" ry="9" fill="${d}" opacity=".5"/><ellipse cx="42" cy="-14" rx="24" ry="9" fill="${d}" opacity=".5"/></g>
+ <ellipse cx="0" cy="41" rx="7" ry="5" fill="#fff" opacity=".22"/><path d="M-17 42C-21 51-13 56-7 53Q0 60 7 53C13 56 21 51 17 42" fill="none" stroke="${dd}" stroke-width="2" stroke-linecap="round" opacity=".65"/><path d="M-12 52q4-4 8 1M12 52q-4-4-8 1" fill="none" stroke="${shade(s,.32)}" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M-31 70C-18 71-8 67 0 71C8 67 18 71 31 70C17 79 7 81 0 81C-7 81-17 79-31 70Z" fill="${shade(lip,.86)}"/><path d="M-31 70C-17 80-7 81 0 81C7 81 17 80 31 70C22 91 10 97 0 97C-10 97-22 91-31 70Z" fill="${lip}"/><path d="M-34 68C-17 81-7 81 0 82C7 81 17 81 34 68" fill="none" stroke="${shade(lip,.42)}" stroke-width="2" stroke-linecap="round"/><ellipse cx="-3" cy="89" rx="11" ry="2.6" fill="#fff" opacity=".4"/>
+ <g transform="translate(40 -5)">${eye}</g><g transform="translate(-40 -5) scale(-1 1)">${eye}</g></g>
+ ${k.glasses?`<g fill="#fff" fill-opacity=".12" stroke="#2a1c1a" stroke-width="5"><path d="M-72-22Q-42-34-12-22Q-10 24-42 25Q-74 24-72-22Z"/><path d="M72-22Q42-34 12-22Q10 24 42 25Q74 24 72-22Z"/><path d="M-12-14Q0-22 12-14M-72-16L-86-20M72-16L86-20" fill="none"/></g><path d="M-62-14L-44 12M22-14L40 12" stroke="#fff" stroke-width="4" opacity=".35"/>`:''}</g>`}
+
+// k = what she wears now. Anything empty shows the plain inner clothes under it.
+function figure(k,o={}){
+ const C=n=>COL[k[n]][1],s=SKIN[k.skin],sd=shade(s,.62),base='#e9dfd6',P=(n)=>DRAW[n][k[n]](C(n+'C'),k[n+'P'],{...o,slim:!!k.layer});
+ const hand=`<g transform="translate(110 352)"><path d="${HAND}" fill="${s}" stroke="${sd}" stroke-width="1"/><path d="M-3 34V44M3 34V46" stroke="${sd}" stroke-width="1"/><path d="M-8-4C-11 12-13 20-11 31L-6 32Q-6 12-2-4Z" fill="${sd}" opacity=".35"/><path d="M-8 45q1.5 3 3 0M-1 49q1.5 3 3 0M6 46q1.5 3 3 0" stroke="#fbe3dc" stroke-width="1.6" fill="none" opacity=".8"/></g>`;
+ const foot=`<path d="M139 680L138 706C133 716 134 730 140 734Q150 739 160 734C166 730 166 716 162 706L161 680Z" fill="${s}" stroke="${sd}" stroke-width=".9"/><path d="M143 734v-6M148 736v-7M153 736v-7M157 734v-6" stroke="${sd}" stroke-width=".9"/>`,
+ shoe=foot+(k.shoes?DRAW.shoes[k.shoes](C('shoesC'),o):'');
+ let b='';
+ if(!o.lite)b+=`<ellipse cx="184" cy="736" rx="108" ry="11" fill="#000" opacity=".42" filter="url(#skin)"/>`;
+ if(k.bag==='backpack')b+=PACK(C('bagC'),o);
+ b+=shoe+mir(shoe);
+ b+=hand+mir(hand);
+ if(k.watch)b+=mir(`<path d="M100 346Q110 352 122 349L122 357Q110 361 99 354Z" fill="url(#gold)"/>`);
+ if(k.dress)b+=P('dress');
+ else{
+  b+=k.bottom?P('bottom'):cloth(LEG.slim,shade(base,.93),0,'M146 420Q160 430 174 420M138 540Q152 552 168 542M214 420Q200 430 186 420M222 540Q208 552 192 542',o);
+  b+=k.top?P('top'):both('slim',0,base,0,o)+cloth(TOPD(45,440,58),base,0,'M152 210Q142 330 134 438M208 210Q218 330 226 438',o);
+ }
+ if(k.layer)b+=P('layer');
+ if(k.watch)b+=mir(`<circle cx="110" cy="354" r="7.5" fill="url(#gold)"/><circle cx="110" cy="354" r="5.4" fill="#fffdf4"/><path d="M110 351V354H113" stroke="#222" stroke-width="1" fill="none"/>`);
+ const under=k.bag==='sling'||k.bag==='backpack';
+ if(under)b+=DRAW.bag[k.bag](C('bagC'),o);
+ if(k.hijab!=='labuh'&&k.bag&&!under)b+=DRAW.bag[k.bag](C('bagC'),o);
+ b+=k.hijab?`<path d="M118 200Q180 320 242 200L240 236Q180 330 120 236Z" fill="#000" opacity="${o.lite?0:.22}" filter="url(#soft)"/>`+P('hijab'):DRAW.hijab.inner('#cdbcae',0,o);
+ if(k.hijab==='labuh'&&k.bag&&!under)b+=DRAW.bag[k.bag](C('bagC'),o);
+ const hc=k.hijab?C('hijabC'):'#cdbcae',R='M180 49C160 49 149 62 149 82C149 100 153 113 162 124C168 131 174 134.500 180 134.500C186 134.500 192 131 198 124C207 113 211 100 211 82C211 62 200 49 180 49Z';
+ b+=face(k,o)+line(R,shade(hc,.4),5,`opacity=".35" ${o.lite?'':'filter="url(#soft)"'}`)+line(R,shade(hc,.86),3.4)+line(R,shade(hc,.5),.9,'opacity=".7"');
+ if(k.hijab==='bawal')b+=line('M152 66Q164 46 180 42Q196 46 208 66',shade(hc,.6),1.6,'opacity=".7"');
+ if(k.brooch&&k.hijab)b+=`<g transform="translate(${k.hijab==='shawl'?226:181} ${k.hijab==='shawl'?176:152})">${[0,60,120,180,240,300].map(a=>`<ellipse cy="-6" rx="3.200" ry="5" transform="rotate(${a})" fill="url(#gold)" stroke="#8a6212" stroke-width=".5"/>`).join('')}<circle r="3.600" fill="#fff" stroke="#c9b27a"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g>`;
+ return b}
+const CROP={dress:'30 140 300 590',top:'60 145 240 370',bottom:'76 276 208 440',layer:'70 145 220 435',hijab:'60 20 240 390',shoes:'126 676 48 72',bag:'100 150 220 380'};
+function thumb(n,v,c,p){const o={lite:1};let g=n==='shoes'?DRAW.shoes[v](c,o):n==='bag'?(v==='backpack'?PACK(c,o):'')+DRAW.bag[v](c,o):DRAW[n][v](c,p,o),vb=CROP[n];
+ if(n==='hijab'){g+=face({skin:G.k.skin,lip:0},o);vb=v==='labuh'?'60 20 240 400':'90 20 180 300'}
+ if(n==='bag')vb={clutch:'205 350 106 90',sling:'120 160 170 260',tote:'196 356 122 176',backpack:'96 140 168 214'}[v];
+ return `<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`}
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 // Scenes are drawn in a 700 x 570 space, the figure stands in the middle
 const SC={
@@ -165,9 +263,6 @@ const SC={
  library:()=>`<path d="M0 480H700V570H0z" fill="#a9623f"/>${[20,470].map(x=>`<path d="M${x} 70h210v410h-210z" fill="#7a3f28"/>`+[90,185,280,375].map((y,r)=>`<path d="M${x+12} ${y}h186v82h-186z" fill="#5a2a1c"/>`+many(9,i=>`<path d="M${x+16+i*20} ${y+12+(i*7+r*5)%16}h16v${70-(i*7+r*5)%16}h-16z" fill="${['#d81e5b','#ffc233','#8fc7a8','#f7e3cf','#4b6fb0'][(i+r*2)%5]}"/>`)).join('')).join('')}`,
  mosque:()=>`<circle cx="110" cy="100" r="36" fill="#fff3c9"/><circle cx="126" cy="92" r="32" fill="#b9b0dd"/><path d="M0 480H700V570H0z" fill="#8277b0"/><path d="M130 480V270H570V480z" fill="#f4effc"/><path d="M200 270C200 170 300 150 350 90C400 150 500 170 500 270z" fill="#3e9aa3"/><path d="M350 92V56" stroke="#ffc233" stroke-width="7"/>${[60,600].map(x=>`<path d="M${x} 480V170h40V480z" fill="#f4effc"/><path d="M${x-8} 172L${x+20} 100L${x+48} 172z" fill="#3e9aa3"/>`).join('')}${[155,235,435,515].map(x=>`<path d="M${x} 480V370a22 26 0 0 1 44 0V480z" fill="#a99bd6"/>`).join('')}`,
  studio:()=>`<path d="M0 480H700V570H0z" fill="#b03158"/><path d="M40 130H230" stroke="#4d0f2b" stroke-width="7"/><path d="M50 130V500M220 130V500" stroke="#4d0f2b" stroke-width="7"/>${['#0f7a5c','#ffc233','#9cc7e4','#fff'].map((c,i)=>`<path d="M${66+i*38} 146h30l8 180h-46z" fill="${c}"/>`).join('')}<path d="M490 480V240a80 90 0 0 1 160 0V480z" fill="#fbe3ea" stroke="#ffc233" stroke-width="10"/><path d="M520 330L600 210M540 390L620 270" stroke="#fff" stroke-width="10"/>`};
-const scene=(bg,sc,k)=>`<svg viewBox="0 0 700 570" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${L?'Gaya semasa':'Current look'}"><path d="M0 0H700V570H0z" fill="${bg}"/>${SC[sc]()}<g transform="translate(200 8)">${figure(k)}</g></svg>`;
-
-// ---------- scoring ----------
 function pair(a,b){ // 0..1 colour harmony, with reason
  const x=COL[a][2],y=COL[b][2];
  if(a===b)return x===null?[.9,'same']:[.85,'same'];
@@ -175,88 +270,140 @@ function pair(a,b){ // 0..1 colour harmony, with reason
  let d=Math.abs(x-y);d=Math.min(d,360-d);
  return d<=50?[1,'near']:d>=140?[.9,'opp']:d>=100?[.6,'mix']:[.4,'clash'];
 }
-const WHY={same:['One colour from head to toe looks calm and tall. A small contrast would add life.','Satu warna dari atas ke bawah nampak tenang. Sedikit kontras akan lebih menyerlah.'],
- neutral:['A neutral colour with your hijab and outfit always works.','Warna neutral pada tudung atau baju sentiasa menjadi.'],near:['Hijab and outfit are colour neighbours, so they blend softly.','Warna tudung dan baju berdekatan, jadi nampak lembut dan sepadan.'],
- opp:['Hijab and outfit are opposite colours: bold and lively.','Warna tudung dan baju berlawanan: berani dan ceria.'],mix:['Hijab and outfit are a brave mix. A neutral hijab is safer.','Padanan tudung dan baju agak berani. Tudung warna neutral lebih selamat.'],
- clash:['Hijab and outfit colours compete. Try cream, taupe, white or black for one of them.','Warna tudung dan baju bersaing. Cuba krim, coklat lembut, putih atau hitam untuk salah satu.']};
-function harmony(k){const a=pair(k.hijabC,k.outfitC),b=pair(k.bagC,k.outfitC);return[a[0]*.7+b[0]*.3,a[1],b[0]]}
+// ---------- scoring ----------
+const mainP=k=>k.dress?'dress':'top';
+function harmony(k){
+ const m=COL[k[mainP(k)+'C']]&&k[mainP(k)+'C'],ps=[['hijab',.45],['bottom',.25],['layer',.2],['shoes',.1],['bag',.15]].filter(([p])=>k[p]&&!(p==='bottom'&&k.dress));
+ let a=0,w=0,worst=null;
+ for(const[p,x]of ps){const r=pair(k[p+'C'],m);a+=r[0]*x;w+=x;if(!worst||r[0]<worst.v)worst={v:r[0],p,why:r[1]}}
+ return{v:w?a/w:1,worst}}
+function harmonyText(h){const w=h.worst;if(!w)return'';
+ if(w.v>=.8)return[['Your colours work well together. Lovely balance.','Warna anda sangat sepadan. Nampak seimbang.']][0][L];
+ const n=PARTS[w.p].n[L].toLowerCase();return L?`Warna ${n} bersaing dengan baju. Cuba krim, putih, coklat lembut atau hitam.`:`The ${n} colour competes with the main outfit. Try cream, white, taupe or black.`}
+function missing(k){const m=[];if(!k.dress){if(!k.top&&!k.bottom)m.push(L?'baju (dress, atau atasan dan bawahan)':'an outfit (a dress, or a top and bottom)');else if(!k.top)m.push(L?'atasan':'a top');else if(!k.bottom)m.push(L?'bawahan':'a bottom')}
+ if(!k.hijab)m.push(L?'tudung':'a hijab');if(!k.shoes)m.push(L?'kasut':'shoes');return m}
 function judge(c,k){
- const r=[],tips=[],nm=(p,v)=>PARTS[p].o[v][L],orr=L?' atau ':' or ';
+ const r=[],tips=[],orr=L?' atau ':' or ',nm=(p,a)=>a.map(v=>PARTS[p].o[v][L].toLowerCase()).join(orr);
  const add=(l,max,f)=>r.push([l,max,Math.round(max*f)]);
- const i=c.outfit.indexOf(k.outfit);add(PARTS.outfit.n[L],30,i===0?1:i>0?.75:.15);
- if(i!==0)tips.push(c.why[L]);
- for(const[p,m]of[['hijab',15],['shoes',10],['bag',10],['pattern',5]]){const ok=c[p].includes(k[p]);add(PARTS[p].n[L],m,ok?1:.2);
-  if(!ok)tips.push(`${PARTS[p].n[L]}: ${L?'cuba':'try'} ${c[p].map(v=>nm(p,v).toLowerCase()).join(orr)}.`)}
- const h=harmony(k);add(t('colours'),20,h[0]);
- if(h[0]<.88||h[1]==='mix'||h[1]==='clash')tips.push(h[2]<.7&&!['mix','clash'].includes(h[1])?(L?'Warna beg dan kasut lari sedikit. Cuba warna neutral.':'The bag and shoe colour fights the outfit. Try a neutral one.'):WHY[h[1]][L]);
- const o=c.col.includes(k.outfitC);add(t('mood'),10,o?1:c.col.includes(k.hijabC)?.6:.1);
- if(!o)tips.push(`${L?'Warna baju yang dia suka':'Outfit colours she would love'}: ${c.col.map(x=>COL[x][0][L].toLowerCase()).join(', ')}.`);
- return{r,tips,sum:r.reduce((a,x)=>a+x[2],0),h};
-}
+ const f=k.dress?(c.dress.includes(k.dress)?1:.2):(c.top.includes(k.top)?.5:.1)+(c.bottom.includes(k.bottom)?.5:.1);
+ add(L?'Baju':'Clothes',35,f);
+ if(f<1){tips.push(c.why[L]);const sug=c.top.length?`${nm('top',c.top)} + ${nm('bottom',c.bottom)}`:nm('dress',c.dress);tips.push(`${L?'Cuba':'Try'}: ${sug}.`)}
+ const ly=k.layer||'none',lo=c.layer.includes(ly);add(PARTS.layer.n[L],5,lo?1:0);
+ if(!lo)tips.push(c.layer[0]==='none'?(L?'Dia tidak perlukan lapisan luar.':'She does not need an outer layer today.'):`${PARTS.layer.n[L]}: ${L?'cuba':'try'} ${nm('layer',c.layer.filter(x=>x!=='none'))}.`);
+ for(const[p,m]of[['hijab',15],['shoes',10],['bag',10]]){const ok=c[p].includes(k[p]);add(PARTS[p].n[L],m,ok?1:k[p]?.2:0);if(!ok)tips.push(`${PARTS[p].n[L]}: ${L?'cuba':'try'} ${nm(p,c[p])}.`)}
+ const pt=k[mainP(k)+'P'],po=c.pattern.includes(pt);add(L?'Corak':'Pattern',5,po?1:0);if(!po)tips.push(`${L?'Corak: cuba':'Pattern: try'} ${c.pattern.map(v=>PAT[v][L].toLowerCase()).join(orr)}.`);
+ const h=harmony(k);add(t('colours'),15,h.v);if(h.worst&&h.worst.v<.8)tips.push(harmonyText(h));
+ const o=c.col.includes(k[mainP(k)+'C']);add(t('mood'),5,o?1:0);if(!o)tips.push(`${L?'Warna baju yang dia suka':'Outfit colours she would love'}: ${c.col.map(x=>COL[x][0][L].toLowerCase()).join(', ')}.`);
+ return{r,tips,sum:r.reduce((a,x)=>a+x[2],0)}}
 const starN=s=>s>=90?3:s>=70?2:s>=45?1:0;
-const stars=s=>`<div class="stars" role="img" aria-label="${starN(s)} / 3">${many(3,i=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${i<starN(s)?'#ffc233':'#f1cfd8'}" stroke="#4d0f2b" stroke-width="1.2"/></svg>`)}</div>`;
+const stars=s=>`<div class="stars" role="img" aria-label="${starN(s)} / 3">${many(3,i=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.900l-6.300 3.500L7 14.300l-5.200-5 7.100-.9z" fill="${i<starN(s)?'#ffc233':'#f1cfd8'}" stroke="#4d0f2b" stroke-width="1.2"/></svg>`)}</div>`;
+
+// ---------- music: an original tune, played by the browser ----------
+const SONG=(()=>{
+ const A1=[76,0,79,76,0,74,72,0, 76,0,79,81,0,79,76,0, 77,0,76,77,0,81,79,0, 79,77,76,74,0,71,74,0],
+ A2=[76,0,79,76,0,74,72,0, 76,0,79,81,0,84,81,0, 77,0,81,79,0,77,76,0, 74,0,76,77,0,79,83,0],
+ B=[81,81,0,79,0,77,0,76, 79,79,0,77,0,74,0,0, 76,0,79,0,83,0,79,0, 81,0,0,79,76,0,0,0, 77,0,81,0,84,0,81,0, 83,0,81,0,79,0,74,0, 79,0,76,0,72,0,76,79, 84,0,0,0,0,79,81,83];
+ const c={C:[48,60,64,67],Am:[45,60,64,69],F:[41,60,65,69],G:[43,59,62,67],Em:[40,59,64,67]},a=['C','Am','F','G'];
+ return{mel:[...A1,...A2,...A1,...A2,...B],ch:[...a,...a,...a,...a,'F','G','Em','Am','F','G','C','C'].map(x=>c[x])}})();
+const STEP=60/118/2,hz=m=>440*2**((m-69)/12);
+function band(ctx,out){
+ const nb=ctx.createBuffer(1,ctx.sampleRate*.3,ctx.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const env=(t,v,d,a=.005)=>{const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);g.connect(out);return g};
+ const tone=(ty,f,t,v,d,f2)=>{const o=ctx.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);o.connect(env(t,v,d));o.start(t);o.stop(t+d+.02)};
+ const noise=(t,v,d,fr,ty)=>{const s=ctx.createBufferSource(),q=ctx.createBiquadFilter();s.buffer=nb;q.type=ty;q.frequency.value=fr;s.connect(q).connect(env(t,v,d,.002));s.start(t);s.stop(t+d+.02)};
+ return(n,t)=>{const len=SONG.mel.length;n%=len;const bar=n>>3,b=n%8,ch=SONG.ch[bar],m=SONG.mel[n];
+  if(b%8===0||b===3||b===4)tone('sine',150,t,.5,.22,48);           // drum
+  if(b===2||b===6)noise(t,.2,.13,1700,'bandpass');                  // clap
+  if([1,3,5,6,7].includes(b))tone('sine',b===6?330:250,t,.13,.1,170); // hand drum
+  noise(t,b%2?.07:.035,.05,8000,'highpass');                        // shaker
+  if([0,3,4,6].includes(b))tone('triangle',hz(ch[0]+(b===6?12:0)),t,.34,.26); // bass
+  if([1,3,5,7].includes(b))for(const x of ch.slice(1))tone('triangle',hz(x),t,.07,.2);
+  if(bar>=8)tone('sine',hz(ch[1+n%3]+12),t,.045,.18);
+  if(m){tone('triangle',hz(m),t,.2,.42);tone('sine',hz(m)*4,t,.05,.12);if(bar>=16)tone('sine',hz(m-12),t,.09,.4)}}}
+let au=null,timer=0,muted=store.get('hss-mute')==='1';
+function music(){
+ if(muted||document.hidden||!G.on){if(au){clearInterval(timer);timer=0;au.ctx.suspend()}return}
+ try{
+  if(!au){const ctx=new(window.AudioContext||window.webkitAudioContext)(),g=ctx.createGain(),cp=ctx.createDynamicsCompressor();g.gain.value=.5;g.connect(cp).connect(ctx.destination);au={ctx,play:band(ctx,g),g,n:0,t:0}}
+  au.ctx.resume();if(timer)return;au.t=Math.max(au.t,au.ctx.currentTime+.1);
+  timer=setInterval(()=>{if(au.ctx.state!=='running')return;if(au.t<au.ctx.currentTime)au.t=au.ctx.currentTime+.05;while(au.t<au.ctx.currentTime+.35){au.play(au.n++,au.t);au.t+=STEP}},90)}catch{}}
+document.addEventListener('visibilitychange',music);
 
 // ---------- game ----------
-const START={hijab:'instant',hijabC:'cream',outfit:'cardigan',outfitC:'taupe',pattern:'plain',shoes:'flats',bag:'sling',bagC:'black',skin:1};
-let G={on:false,free:false,list:[],i:0,scores:[],k:{...START},tab:'outfit'};
+const EMPTY={skin:1,lip:0,glasses:0,brooch:0,watch:0,dress:null,dressC:'emerald',dressP:'plain',top:null,topC:'pink',topP:'plain',bottom:null,bottomC:'cream',bottomP:'plain',layer:null,layerC:'taupe',hijab:null,hijabC:'cream',hijabP:'plain',shoes:null,shoesC:'black',bag:null,bagC:'taupe'};
 const keys=Object.keys,pick=a=>a[Math.floor(Math.random()*a.length)];
+let G={on:false,free:false,list:[],i:0,scores:[],k:{...EMPTY},tab:'dress',near:false,need:''};
 const cur=()=>CL[G.list[G.i]];
 function start(free){
  const a=CL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
- G={on:true,free,list:a.slice(0,5),i:0,scores:[],k:{...START},tab:'outfit'};client();
-}
-function client(){G.k={...START,skin:G.free?1:cur().s};G.tab='outfit';draw();scrollTo(0,0)}
-function stage(){const c=G.free?{bg:'#e8809c',sc:'studio'}:cur();$('stage').innerHTML=scene(c.bg,c.sc,G.k)}
+ G={on:true,free,list:a.slice(0,5),i:0,scores:[],k:{...EMPTY},tab:'dress',near:false,need:''};client();music()}
+function client(){G.k={...EMPTY,skin:G.free?1:cur().s};G.tab='dress';G.near=false;G.need='';draw();scrollTo(0,0)}
+function put(p,v){const k=G.k;k[p]=v||null;
+ if(p==='dress'&&v){k.top=k.bottom=null;if(v==='kaftan')k.layer=null}
+ if((p==='top'||p==='bottom')&&v)k.dress=null;
+ if(p==='layer'&&v&&k.dress==='kaftan')k.dress=null}
+function stage(){const c=G.free?{bg:'#e8809c',sc:'studio'}:cur();
+ if($('back').dataset.sc!==c.sc){$('back').dataset.sc=c.sc;$('back').innerHTML=`<svg viewBox="0 0 700 570" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0H700V570H0z" fill="${c.bg}"/>${SC[c.sc]()}</svg>`}
+ $('who').innerHTML=`<svg viewBox="0 14 360 738" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${L?'Model dengan gaya semasa':'Model wearing the current look'}">${figure(G.k)}</svg>`;zoom()}
+function zoom(){$('who').className=G.near?'near':'';$('zoom').textContent=G.near?(L?'Seluruh badan':'Full body'):(L?'Lihat dekat':'Close up')}
 function draw(){
  document.documentElement.lang=L?'ms':'en';
- $('lang').textContent=L?'English':'Melayu';$('homeb').textContent=t('home');
+ $('lang').textContent=L?'English':'Melayu';$('homeb').textContent=t('home');$('mus').textContent=(L?'Muzik ':'Music ')+(muted?(L?'tutup':'off'):(L?'buka':'on'));$('mus').setAttribute('aria-pressed',!muted);
  $('home').hidden=G.on;$('game').hidden=!G.on;$('homeb').hidden=!G.on;
  if(!G.on){
   $('ht').textContent=t('title');$('hp').textContent=t('intro');$('play').textContent=t('play');$('free').textContent=t('free');
-  const b=store.get('hss-best');$('best').textContent=b?t('best')+b+' / 500':'';
-  $('trio').innerHTML=[{hijab:'shawl',hijabC:'cream',outfit:'kaftan',outfitC:'emerald',pattern:'floral',shoes:'heels',bag:'clutch',bagC:'mustard',skin:2},{hijab:'bawal',hijabC:'pink',outfit:'kurung',outfitC:'maroon',pattern:'floral',shoes:'heels',bag:'sling',bagC:'cream',skin:0},{hijab:'instant',hijabC:'navy',outfit:'cardigan',outfitC:'mustard',pattern:'plain',shoes:'sneakers',bag:'tote',bagC:'navy',skin:3}].map(k=>`<svg viewBox="40 10 230 545" aria-hidden="true">${figure(k)}</svg>`).join('');
+  const b=store.get('hss-best2');$('best').textContent=b?t('best')+b+' / 500':'';
+  $('trio').innerHTML=[{hijab:'shawl',hijabC:'cream',dress:'kaftan',dressC:'emerald',shoes:'heels',shoesC:'mustard',bag:'clutch',bagC:'mustard',skin:2,lip:2},{hijab:'bawal',hijabC:'pink',top:'kurung',topC:'maroon',topP:'floral',bottom:'skirt',bottomC:'maroon',shoes:'heels',shoesC:'cream',brooch:1,skin:0,lip:1},{hijab:'instant',hijabC:'navy',top:'knit',topC:'cream',bottom:'jeans',bottomC:'navy',layer:'cardigan',layerC:'mustard',shoes:'sneakers',shoesC:'navy',bag:'tote',bagC:'taupe',glasses:1,skin:3}].map(k=>`<svg viewBox="30 14 300 738" aria-hidden="true">${figure({...EMPTY,...k})}</svg>`).join('');
   return}
  stage();
- $('ask').innerHTML=G.free?`<b>${t('freeT')}</b><p>${t('freeS')}</p>`:`<b><span>${cur().n}</span><span>${t('client')} ${G.i+1} / 5</span></b><p>${cur().say[L]}</p>`;
- const tabs=['outfit','hijab','pattern','shoes','bag'];
- $('tabs').innerHTML=tabs.map(p=>`<button data-tab="${p}" aria-pressed="${G.tab===p}">${PARTS[p].n[L]}</button>`).join('')+(G.free?`<button data-tab="skin" aria-pressed="${G.tab==='skin'}">${L?'Warna kulit':'Skin tone'}</button>`:'');
- const p=G.tab,ck={outfit:'outfitC',hijab:'hijabC',shoes:'bagC',bag:'bagC'}[p];let h='';
- if(p==='skin')h=`<div class="row">${SKIN.map((c,i)=>`<button class="sw" style="background:${c}" data-k="skin" data-v="${i}" aria-pressed="${G.k.skin===i}" aria-label="${L?'Warna kulit':'Skin tone'} ${i+1}"></button>`).join('')}</div>`;
- else h=`<div class="row">${keys(PARTS[p].o).map(v=>`<button data-k="${p}" data-v="${v}" aria-pressed="${G.k[p]===v}">${PARTS[p].o[v][L]}</button>`).join('')}</div>`;
- if(ck)h+=`<p id="cname">${ck==='bagC'?(L?'Warna kasut dan beg':'Shoes and bag colour'):(L?'Warna':'Colour')}: <b>${COL[G.k[ck]][0][L]}</b></p><div class="row">${keys(COL).map(c=>`<button class="sw" style="background:${COL[c][1]}" data-k="${ck}" data-v="${c}" aria-pressed="${G.k[ck]===c}" aria-label="${COL[c][0][L]}"></button>`).join('')}</div>`;
- $('opts').innerHTML=h;$('rand').textContent=t('rand');$('done').textContent=G.free?t('check'):t('done');
-}
+ $('ask').innerHTML=(G.free?`<b>${t('freeT')}</b><p>${t('freeS')}</p>`:`<b><span>${cur().n}</span><span>${t('client')} ${G.i+1} / 5</span></b><p>${cur().say[L]}</p>`)+(G.need?`<p id="need">${G.need}</p>`:'');
+ const p=G.tab,k=G.k;
+ $('tabs').innerHTML=[...keys(PARTS),'details'].map(x=>`<button data-tab="${x}" aria-pressed="${p===x}" class="${k[x]?'on':''}">${x==='details'?(L?'Perincian':'Details'):PARTS[x].n[L]}</button>`).join('');
+ const sw=(key,cols,lab)=>`<div class="row">${cols.map(([v,c,n])=>`<button class="sw" style="background:${c}" data-k="${key}" data-v="${v}" aria-pressed="${String(k[key])===String(v)}" aria-label="${n||lab+' '+(+v+1)}"></button>`).join('')}</div>`;
+ let h='';
+ if(p==='details'){
+  h=`<div class="row">${[['glasses','Glasses','Cermin mata'],['brooch','Brooch','Kerongsang'],['watch','Watch','Jam tangan']].map(([x,e,m])=>`<button data-k="${x}" data-v="${k[x]?0:1}" aria-pressed="${!!k[x]}">${L?m:e}</button>`).join('')}</div><p class="lab">${L?'Gincu':'Lipstick'}</p>${sw('lip',[[0,'#c08478',L?'Semula jadi':'Natural'],[1,'#d2486c',L?'Merah jambu':'Rose'],[2,'#b01c34',L?'Merah':'Red']])}<p class="lab">${L?'Warna kulit':'Skin tone'}</p>${sw('skin',SKIN.map((c,i)=>[i,c]),L?'Warna kulit':'Skin tone')}`}
+ else{const c=k[p+'C'],pt=k[p+'P'];
+  h=`<div id="cards"><button data-k="${p}" data-v="" aria-pressed="${!k[p]}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="22" fill="none" stroke="#c98a9c" stroke-width="4"/><path d="M25 55L55 25" stroke="#c98a9c" stroke-width="4"/></svg>${L?'Tiada':'None'}</button>${keys(PARTS[p].o).map(v=>`<button data-k="${p}" data-v="${v}" aria-pressed="${k[p]===v}">${thumb(p,v,COL[c][1],pt)}${PARTS[p].o[v][L]}</button>`).join('')}</div><p class="lab">${L?'Warna':'Colour'}: <b>${COL[c][0][L]}</b></p>${sw(p+'C',keys(COL).map(x=>[x,COL[x][1],COL[x][0][L]]))}`;
+  if(['dress','top','hijab'].includes(p))h+=`<div class="row">${keys(PAT).map(v=>`<button data-k="${p}P" data-v="${v}" aria-pressed="${pt===v}">${PAT[v][L]}</button>`).join('')}</div>`}
+ $('opts').innerHTML=h;$('clear').textContent=L?'Kosongkan':'Clear all';$('rand').textContent=t('rand');$('done').textContent=G.free?t('check'):t('done')}
 const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 let mode='';
 function show(m){
  mode=m;const d=$('dlg');let h='';
- if(m==='free'){const x=harmony(G.k),s=Math.round(x[0]*100);
-  h=`<h2>${L?'Kata penasihat':'The advisor says'}</h2><div class="big">${s}%</div><p>${L?'padanan warna':'colour match'}</p>${list([WHY[x[1]][L],x[2]<.7?(L?'Warna beg dan kasut lari sedikit. Cuba warna neutral.':'The bag and shoe colour fights the outfit. Try a neutral one.'):(L?'Beg dan kasut sepadan dengan baju.':'Bag and shoes go well with the outfit.')])}<div class="go"><button class="main" data-a="close">${t('back')}</button></div>`}
+ if(m==='free'){const x=harmony(G.k);
+  h=`<h2>${L?'Kata penasihat':'The advisor says'}</h2><div class="big">${Math.round(x.v*100)}%</div><p>${L?'padanan warna':'colour match'}</p>${list([harmonyText(x),G.k.bag?(L?'Beg melengkapkan gaya ini.':'The bag completes this look.'):(L?'Tambah beg untuk melengkapkan gaya.':'Add a bag to complete the look.')])}<div class="go"><button class="main" data-a="close">${t('back')}</button></div>`}
  if(m==='score'){const j=judge(cur(),G.k);G.now=j.sum;
   h=`<h2>${[['Not quite her style','Belum kena gayanya'],['A good start','Permulaan yang baik'],['She looks lovely','Dia nampak cantik'],['Perfect match!','Padanan sempurna!']][starN(j.sum)][L]}</h2>${stars(j.sum)}<div class="big">${j.sum} / 100</div>${j.r.map(([l,mx,v])=>`<div class="bar"><span>${l}</span><i style="--w:${v/mx*100}%"></i><span>${v} / ${mx}</span></div>`).join('')}${j.tips.length?list(j.tips.slice(0,4)):`<p style="margin:12px 0">${t('allgood')}</p>`}<div class="go"><button data-a="close">${t('retry')}</button><button class="main" data-a="next">${G.i<4?t('next'):t('finish')}</button></div>`}
  if(m==='end'){const s=G.scores.reduce((a,b)=>a+b,0);
   const rank=[['Style beginner','Pelajar gaya'],['Style helper','Pembantu gaya'],['Style advisor','Penasihat gaya'],['Master stylist','Pakar gaya']][s>=450?3:s>=375?2:s>=275?1:0][L];
   h=`<h2>${t('final')}</h2><div class="big">${s} / 500</div><p><b>${rank}</b></p>${G.scores.map((v,i)=>`<div class="bar"><span>${CL[G.list[i]].n}</span><i style="--w:${v}%"></i><span>${v}</span></div>`).join('')}<div class="go" style="margin-top:14px"><button data-a="copy">${t('copy')}</button><button class="main" data-a="again">${t('again')}</button></div>`}
- d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;
-}
+ d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0}
 $('dlg').addEventListener('cancel',e=>{if(mode==='end')e.preventDefault()});
 $('dlg').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='close')$('dlg').close();
- if(a==='next'){G.scores.push(G.now);if(G.i<4){G.i++;$('dlg').close();client()}else{const s=G.scores.reduce((x,y)=>x+y,0);if(s>(+store.get('hss-best')||0))store.set('hss-best',s);show('end')}}
+ if(a==='next'){G.scores.push(G.now);if(G.i<4){G.i++;$('dlg').close();client()}else{const s=G.scores.reduce((x,y)=>x+y,0);if(s>(+store.get('hss-best2')||0))store.set('hss-best2',s);show('end')}}
  if(a==='again'){$('dlg').close();start(false)}
  if(a==='copy'){const s=G.scores.reduce((x,y)=>x+y,0),url=location.hostname.endsWith('github.io')?' '+location.href.split('#')[0]:'';
   try{await navigator.clipboard.writeText((L?`Saya dapat ${s}/500 dalam Hijab Style Studio! Cuba kalahkan saya.`:`I scored ${s}/500 in Hijab Style Studio! Can you beat me?`)+url);b.textContent=t('copied')}catch{b.textContent=t('nocopy')}}};
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){const x=$('tabs').scrollLeft;G.tab=b.dataset.tab;draw();$('tabs').scrollLeft=x;$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-$('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;G.k[k]=k==='skin'?+v:v;const x=$('tabs').scrollLeft;draw();$('tabs').scrollLeft=x;$('opts').querySelector(`[data-k="${k}"][data-v="${v}"]`).focus({preventScroll:true})};
-$('rand').onclick=()=>{for(const p of keys(PARTS))G.k[p]=pick(keys(PARTS[p].o));for(const c of['hijabC','outfitC','bagC'])G.k[c]=pick(keys(COL));draw()};
-$('done').onclick=()=>show(G.free?'free':'score');
+function redraw(sel){const x=$('tabs').scrollLeft,y=$('cards')?.scrollLeft||0;draw();$('tabs').scrollLeft=x;if($('cards')&&!sel.startsWith('#tabs'))$('cards').scrollLeft=y;document.querySelector(sel)?.focus({preventScroll:true})}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){G.tab=b.dataset.tab;G.near=['hijab','details'].includes(G.tab);redraw(`#tabs [data-tab=${G.tab}]`)}};
+$('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;G.need='';
+ if(PARTS[k])put(k,v);else{G.k[k]=['skin','lip','glasses','brooch','watch'].includes(k)?+v:v;const p=k.slice(0,-1);if(/[CP]$/.test(k)&&PARTS[p]&&!G.k[p])put(p,keys(PARTS[p].o)[0])}
+ redraw(/^(glasses|brooch|watch)$/.test(k)?`#opts [data-k="${k}"]`:`#opts [data-k="${k}"][data-v="${v}"]`)};
+$('zoom').onclick=()=>{G.near=!G.near;zoom()};
+$('clear').onclick=()=>{G.k={...EMPTY,skin:G.k.skin};G.need='';draw()};
+$('rand').onclick=()=>{const k={...EMPTY,skin:G.k.skin,lip:pick([0,1,2])};G.k=k;for(const p of keys(PARTS)){k[p+'C']=pick(keys(COL));if(k[p+'P'])k[p+'P']=pick(keys(PAT))}
+ const o=p=>pick(keys(PARTS[p].o));if(Math.random()<.45)put('dress',o('dress'));else{put('top',o('top'));put('bottom',o('bottom'));if(Math.random()<.5)put('layer',o('layer'))}
+ for(const p of['hijab','shoes','bag'])put(p,o(p));G.need='';draw()};
+$('done').onclick=()=>{const m=missing(G.k);if(m.length){G.need=(L?'Dia masih perlukan ':'She still needs ')+m.slice(0,-1).join(', ')+(m.length>1?(L?' dan ':' and '):'')+m.at(-1)+'.';draw();$('need').scrollIntoView({block:'center'})}else show(G.free?'free':'score')};
 $('play').onclick=()=>start(false);$('free').onclick=()=>start(true);
-$('homeb').onclick=()=>{G.on=false;draw();scrollTo(0,0)};
-$('lang').onclick=()=>{L=1-L;store.set('hss-lang',L);draw()};
+$('mus').onclick=()=>{muted=!muted;store.set('hss-mute',muted?1:0);music();draw()};
+$('homeb').onclick=()=>{G.on=false;draw();music();scrollTo(0,0)};
+$('lang').onclick=()=>{L=1-L;store.set('hss-lang',L);G.need='';draw()};
 const hot=window.claude?.hot;hot?.snapshot(()=>({G,L}));
-const boot=d=>{if(d?.G){G=d.G;L=d.L}draw()};
+const boot=d=>{if(d?.G?.k&&'dress'in d.G.k){G=d.G;L=d.L}draw()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
-
 }
 </script>
 </body>
